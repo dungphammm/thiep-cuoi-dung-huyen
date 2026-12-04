@@ -1,0 +1,16 @@
+.root{position:fixed;inset:0;z-index:50;perspective:1800px;overflow:hidden;&.s-card{pointer-events:none}}
+.leaf{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;backface-visibility:hidden;cursor:pointer;
+  transition:transform 2s cubic-bezier(.65,0,.25,1);box-shadow:0 0 40px rgba(0,0,0,.25);
+  &::before{content:"";position:absolute;top:0;bottom:0;width:100vw;background:url(/images/door.jpg) center/cover no-repeat}}
+.l{left:0;transform-origin:left center;&::before{left:0}}
+.r{right:0;transform-origin:right center;&::before{right:0}}
+.s-card .l{transform:rotateY(-112deg)}
+.s-card .r{transform:rotateY(112deg)}
+.s-card .leaf{pointer-events:none}
+.hint{position:absolute;left:0;right:0;bottom:6vh;text-align:center;z-index:2;color:#7a5a22;font-size:1.2rem;letter-spacing:.3em;text-transform:uppercase;font-weight:600;
+  animation:pulse 2s ease-in-out infinite;transition:opacity .6s;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.s-card .hint{opacity:0;pointer-events:none}
+@keyframes pulse{50%{opacity:.35}}
+
+// Màn hình ngang (máy tính, tablet ngang) dùng ảnh cửa ngang
+@media (min-aspect-ratio:1/1){.leaf::before{background-image:url(/images/door-desktop.jpg)}}

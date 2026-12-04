@@ -1,0 +1,75 @@
+"use client";
+import classNames from "classnames/bind";
+import styles from "./home.module.scss";
+import Invitation from "@/app/component/invitation";
+import { useSearchParams } from "next/navigation";
+import { useContext, useEffect, useState } from "react";
+import Profile from "@/app/component/profile";
+import GuestBook from "@/app/component/guestbook";
+import Album from "@/app/component/album";
+import Intro from "@/app/component/intro/intro";
+import PaperText from "@/app/component/paperText/paperText";
+import Footer from "@/app/component/footer";
+import Final from "@/app/component/final";
+import { MultiContext } from "@/app/context";
+import Disk from "@/app/component/disk";
+import Timer from "@/app/component/timer";
+import Backdrop from "@/app/component/backdrop";
+import Doors from "@/app/component/doors";
+import Gallery from "@/app/component/gallery";
+import { galleryRows } from "@/app/configs/ui";
+
+const cx = classNames.bind(styles);
+export default function Home() {
+  const searchParams = useSearchParams();
+  const name = searchParams.get("name") || "You";
+  const [stage, setStage] = useState("closed"); // closed -> card -> leaving -> done
+  const { dispatch } = useContext(MultiContext);
+
+  useEffect(() => {
+    if (searchParams.get("fbclid")) {
+      window.location.href = window.location.origin + "/" + "?name=" + name;
+    }
+  }, [searchParams]);
+
+  useEffect(() => {
+    document.body.style.overflow = stage === "done" ? "" : "hidden";
+    return () => { document.body.style.overflow = ""; };
+  }, [stage]);
+
+  const openDoors = () => {
+    if (stage !== "closed") return;
+    setStage("card");
+    setTimeout(() => setStage("done"), 2300); // cửa mở xong thì vào thiệp luôn
+    dispatch({ type: "TURN_ON" }); // chạm là bật nhạc (trình duyệt cho phép vì có thao tác)
+  };
+
+  const opened = stage !== "closed";
+  return (
+    <div className={cx("wrapper")}>
+      {stage !== "done" && <Doors stage={stage} onSeal={openDoors} />}
+      <Backdrop />
+      <Disk />
+      <Intro name={name} show={opened} />
+      {opened && (
+        <>
+          <Profile />
+          <PaperText>
+            “Tình cảm ấy, chẳng cần cứ phải hét to lên cho cả thế giới biết, chỉ
+            cần thủ thỉ cho một người là cả thế giới của mình nghe là đủ rồi.
+            Điều quan trọng nhất là đến cuối đường vẫn còn ở bên nhau, đi cạnh
+            nhau, nắm tay nhau, rung động vì nhau. Cứ thế thôi là đủ rồi!”
+          </PaperText>
+          <Gallery title="The Album of Love" rows={galleryRows.slice(0, 3)} />
+          <Invitation />
+          <Gallery rows={galleryRows.slice(3)} />
+          <Album name={name}></Album>
+          <GuestBook fName={name} />
+          <Timer />
+          <Final />
+          <Footer />
+        </>
+      )}
+    </div>
+  );
+}
