@@ -196,21 +196,72 @@ $tan: #a8845a;
     padding-right: 5vw;
   }
 
+
+.names {
+  width: min(92vw, 980px);
+  margin-top: 1.6vh;
+  padding-bottom: 1vh;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 1px solid $ink;
+  gap: 12px;
+
+  h2 {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(2rem, 5.5vw, 5.6rem);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+
+    .couple-name {
+      display: inline;
+    }
+
+    em {
+      display: inline;
+      white-space: nowrap;
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 500;
+      color: $tan;
+      font-style: italic;
+    }
+  }
+}
+
+@media (max-width: 600px) {
   .names {
     width: 100%;
     justify-content: center;
     align-items: center;
     gap: 0;
-    text-align: center;
 
     h2 {
       width: 100%;
-      font-size: clamp(1.65rem, 7.2vw, 2.7rem);
-      line-height: 1.15;
-      letter-spacing: -0.045em;
+      flex: 1;
       text-align: center;
+      font-size: clamp(1.45rem, 6.2vw, 2.35rem);
+      line-height: 1.2;
+      letter-spacing: -0.045em;
     }
   }
+
+  .more {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .names h2 {
+    font-size: 1.35rem;
+    letter-spacing: -0.05em;
+  }
+}
+
 
   .more {
     display: none;
