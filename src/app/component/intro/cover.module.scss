@@ -1,18 +1,182 @@
-.cover{position:relative;width:100%;align-self:stretch;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;background:#1a0d09}
-.pic{position:absolute;inset:0}
-.bg{width:100%;height:100%;object-fit:cover;display:block}
-.shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(20,8,6,.42) 20%,rgba(20,8,6,.78))}
-.content{position:relative;padding:0 22px;width:min(92vw,640px)}
-.script{font-family:"Great Vibes",cursive;font-size:clamp(6rem,17vw,12rem);line-height:1;text-shadow:0 4px 24px rgba(0,0,0,.45)}
-.names{font-family:"Playfair Display",serif;font-weight:500;font-size:clamp(2.8rem,7vw,5.2rem);line-height:1.25;letter-spacing:.04em;margin-top:6px;
-  em{display:block;font-family:"Great Vibes",cursive;font-style:normal;font-size:.8em;color:#e5c88c;line-height:1.1}}
-.date{margin-top:22px;font-family:"Cormorant Garamond",serif;font-size:clamp(1.7rem,3.6vw,2.4rem);letter-spacing:.14em}
-.orn{display:block;margin:14px 0 26px;color:#e5c88c;font-size:1.8rem;&::before,&::after{content:"";display:inline-block;width:70px;height:1px;background:#e5c88c99;vertical-align:middle;margin:0 14px}}
-.pill{display:inline-flex;flex-direction:column;gap:6px;min-width:min(78vw,380px);padding:16px 36px 18px;border:1px solid #ffffffb3;border-radius:34px 10px 34px 10px;background:rgba(255,255,255,.1);
-  small{font-size:1.1rem;letter-spacing:.3em;text-transform:uppercase;opacity:.85}
-  b{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:2.8rem}}
-.scroll{position:absolute;bottom:3.5vh;left:0;right:0;font-size:1.1rem;letter-spacing:.35em;text-transform:uppercase;opacity:.7}
-.a1,.a2,.a3,.a4{opacity:0}
-.go .a1{animation:up 1.4s .1s forwards}.go .a2{animation:up 1.4s .5s forwards}
-.go .a3{animation:up 1.4s .9s forwards}.go .a4{animation:up 1.4s 1.3s forwards}
-@keyframes up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+// Bìa tạp chí LOVE
+$ink: #2b1d16;
+$tan: #a8845a;
+
+.cover {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  align-self: stretch;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3.4vh 4vw 4vh;
+  color: $ink;
+  background: transparent;
+  overflow: hidden;
+}
+
+.mast {
+  width: min(92vw, 980px);
+  margin: 0;
+  text-align: center;
+  font-family: "Bodoni Moda", "Playfair Display", "Times New Roman", serif;
+  font-weight: 500;
+  font-size: min(31vw, 300px);
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+}
+
+.rule {
+  width: min(92vw, 980px);
+  margin-top: 1.2vh;
+  padding-top: 0.7vh;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid $ink;
+  font-family: "Playfair Display", serif;
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.photo {
+  width: min(92vw, 980px);
+  height: clamp(260px, 50vh, 640px);
+  height: clamp(260px, 50svh, 640px);
+  margin-top: 1.4vh;
+  overflow: hidden;
+  picture,
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  img {
+    object-fit: cover;
+    object-position: center 30%;
+  }
+}
+
+.names {
+  width: min(92vw, 980px);
+  margin-top: 1.6vh;
+  padding-bottom: 1vh;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 1px solid $ink;
+  h2 {
+    margin: 0;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(3.2rem, 7vw, 5.6rem);
+    line-height: 1.05;
+    em {
+      display: block;
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 500;
+      color: $tan;
+    }
+  }
+}
+
+.more {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding-bottom: 0.6vh;
+  font-family: "Playfair Display", serif;
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  i {
+    font-style: normal;
+  }
+}
+
+.date {
+  width: min(92vw, 980px);
+  margin: 1vh 0 0;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 1.4rem;
+  letter-spacing: 0.06em;
+  color: $tan;
+}
+
+.guest {
+  width: min(92vw, 980px);
+  margin-top: 1.6vh;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  small {
+    font-family: "Playfair Display", serif;
+    font-size: 1rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+  b {
+    padding: 0.4vh 16px;
+    background: #dcc7a8;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 2.2rem;
+  }
+}
+
+.a1,
+.a3,
+.a4 {
+  opacity: 0;
+}
+.a2 {
+  clip-path: inset(100% 0 0 0);
+}
+.go .a1 {
+  animation: up 1.3s 0.1s forwards;
+}
+.go .a2 {
+  animation: wipe 1.6s 0.5s cubic-bezier(0.65, 0, 0.25, 1) forwards;
+}
+.go .a3 {
+  animation: up 1.2s 1.3s forwards;
+}
+.go .a4 {
+  animation: up 1.2s 1.7s forwards;
+}
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes wipe {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+// Màn hình ngang (máy tính, tablet ngang): thu nhỏ chữ LOVE và ảnh để cả bìa vừa một màn hình
+@media (min-aspect-ratio: 1/1) {
+  .cover {
+    padding-top: 2.4vh;
+    padding-bottom: 2.4vh;
+  }
+  .mast {
+    font-size: min(22vw, 26vh, 300px);
+  }
+  .photo {
+    height: clamp(200px, 40vh, 560px);
+    height: clamp(200px, 40svh, 560px);
+  }
+}

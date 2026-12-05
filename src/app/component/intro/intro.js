@@ -3,32 +3,40 @@ import styles from "./cover.module.scss";
 import { introSection, couple, weddingInfo } from "@/app/configs/ui";
 const cx = classNames.bind(styles);
 
-// Ảnh ngang (máy tính, tablet xoay ngang) / ảnh dọc (điện thoại, tablet dọc)
+// Bìa tạp chí LOVE: tên báo khổng lồ, ảnh bìa (máy tính dùng ảnh ngang, điện thoại dùng ảnh dọc), tên in nghiêng
 function Intro({ name = "You", show = false }) {
   const t = weddingInfo[0].time;
   const guest = name === "You" ? "Quý khách" : name;
   return (
     <div className={cx("cover", show && "go")}>
-      <picture className={cx("pic")}>
-        <source media="(min-aspect-ratio: 1/1)" srcSet={introSection.coverDesktop} />
-        <img className={cx("bg")} src={introSection.coverPhone} alt="" />
-      </picture>
-      <div className={cx("shade")} />
-      <div className={cx("content")}>
-        <p className={cx("script", "a1")}>Wedding</p>
-        <h1 className={cx("names", "a2")}>
-          {couple.groom}<em>&amp;</em>{couple.bride}
-        </h1>
-        <p className={cx("date", "a3")}>
-          {t.time}, {t.full.split(",")[0]}, {t.date.replace("/", ".")}.{t.year}
-        </p>
-        <span className={cx("orn", "a3")}>♥</span>
-        <div className={cx("pill", "a4")}>
-          <small>Trân trọng kính mời</small>
-          <b>{guest}</b>
-        </div>
+      <h1 className={cx("mast", "a1")}>LOVE</h1>
+      <div className={cx("rule", "a1")}>
+        <span>The Wedding Issue</span>
+        <span>Special Edition</span>
       </div>
-      <span className={cx("scroll", "a4")}>Cuộn xuống</span>
+      <div className={cx("photo", "a2")}>
+        <picture>
+          <source media="(min-aspect-ratio: 1/1)" srcSet={introSection.coverDesktop} />
+          <img src={introSection.coverPhone} alt="" />
+        </picture>
+      </div>
+      <div className={cx("names", "a3")}>
+        <h2>
+          {couple.groom}
+          <em>&amp; {couple.bride}</em>
+        </h2>
+        <span className={cx("more")}>
+          Đọc tiếp
+          <i>→</i>
+        </span>
+      </div>
+      <p className={cx("date", "a3")}>
+        {t.full.split(",")[0]} · {t.date.replace("/", ".")}.{t.year} · {t.time}
+      </p>
+      <div className={cx("guest", "a4")}>
+        <small>Trân trọng kính mời</small>
+        <b>{guest}</b>
+      </div>
     </div>
   );
 }

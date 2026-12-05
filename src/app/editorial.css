@@ -1,0 +1,7 @@
+/* Chữ tiêu đề kiểu tạp chí: in nghiêng, serif biên tập. Xóa file này (và dòng import trong layout.js) nếu muốn trả về kiểu chữ cũ.
+   Phần ảnh bìa (có thuộc tính data-rv-skip) không bị ảnh hưởng. */
+[data-rv-root] > :not([data-rv-skip]) :is(h1, h2, h3, h4) {
+  font-family: "Playfair Display", "Cormorant Garamond", serif !important;
+  font-style: italic !important;
+  font-weight: 500 !important;
+}
