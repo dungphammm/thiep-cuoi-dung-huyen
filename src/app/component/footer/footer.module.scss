@@ -1,34 +1,27 @@
-.wrapper {
-  width: 100%;
-  background-color: black;
-  color: #fff;
-  height: 200px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-}
-
-.text {
-  font-size: 1.4rem;
-  margin: 0;
-  padding: 0 12px;
-  margin-bottom: 4px;
-  text-align: center;
-}
-
-.text2 {
-  font-family: Brice;
-  font-size: 2.4rem;
-  text-transform: uppercase;
-  margin: 0;
-  padding: 0 12px;
-  margin-bottom: 4px;
-  text-align: center;
-}
-
-.link {
-  text-decoration: underline;
-  font-weight: bold;
-  cursor: pointer;
-}
+// Nền trong suốt để giữ nguyên nền của thiệp
+.wrapper{width:100%;padding:36px 0 96px;text-align:center;color:#4a352a;overflow:hidden}
+.frame{position:relative;width:min(96vw,640px);margin:0 auto;padding:14px 14px 0;border:1.5px solid #a8845a;border-radius:999px 999px 0 0;
+  box-shadow:0 24px 40px -22px rgba(70,45,25,.55);
+  &::before{content:"";position:absolute;inset:6px 6px 0;border:1px solid #d4b46a;border-bottom:0;border-radius:999px 999px 0 0}}
+.photo{position:relative;aspect-ratio:9/15;overflow:hidden;border-radius:999px 999px 0 0;background:#e9dccb;
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  &::after{content:"";position:absolute;inset:58% 0 0;background:linear-gradient(transparent,rgba(20,15,10,.55))}}
+.thanks{position:absolute;z-index:1;left:0;right:0;bottom:3%;font-family:"Great Vibes",cursive;font-size:clamp(7.4rem,24vw,15rem);line-height:.95;color:#fff;text-shadow:0 3px 16px rgba(0,0,0,.5);
+  span{display:block;opacity:0}}
+.on .thanks span{animation:write 1.8s cubic-bezier(.3,.6,.3,1) .4s both;
+  &:nth-child(2){animation-delay:1.4s}}
+// Hiện dần từ trái sang phải như đang viết tay
+@keyframes write{from{opacity:1;clip-path:inset(-20% 100% -30% 0)}to{opacity:1;clip-path:inset(-20% -5% -30% 0)}}
+.message{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:32px;padding:0 8px;
+  p{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.7;white-space:nowrap;
+    opacity:0;transform:translateY(24px);transition:opacity 1.2s .5s,transform 1.2s .5s}}
+.on .message p{opacity:1;transform:none}
+.sprig{width:clamp(26px,9vw,90px);flex:none;fill:none;stroke:#a8845a;stroke-width:1.2;stroke-linecap:round;
+  path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2s ease .3s}}
+.on .sprig path{stroke-dashoffset:0}
+.left{transform:scaleX(-1)}
+.topLeft,.topRight{position:absolute;z-index:2;top:4px}
+.topLeft{left:0;transform:scaleX(-1) rotate(-20deg)}
+.topRight{right:0;transform:rotate(-20deg)}
+.names{margin-top:20px;padding:0 12px;font-family:"Great Vibes",cursive;font-size:clamp(3rem,8.4vw,5.4rem);line-height:1.4;color:#8b2f3c}
+@media (prefers-reduced-motion:reduce){.thanks span,.message p{opacity:1;transform:none;animation:none!important}.sprig path{stroke-dashoffset:0}}

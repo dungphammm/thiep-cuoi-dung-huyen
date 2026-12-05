@@ -1,18 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  webpack(config, options) {
-    config.module.rules.push({
-      test: /\.(ogg|mp3|wav|mpe?g)$/i,
-      use: [
-        {
-          loader: "url-loader",
-          options: {
-            name: "[name]-[hash].[ext]",
-          },
-        },
-      ],
-    });
-    return config;
+  // Cho trình duyệt giữ ảnh và nhạc trong bộ nhớ đệm, cuộn lại / mở lại không phải tải lại
+  async headers() {
+    const cache = [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=604800" }];
+    return [
+      { source: "/images/:path*", headers: cache },
+      { source: "/sound.mp3", headers: cache },
+    ];
   },
 };
 

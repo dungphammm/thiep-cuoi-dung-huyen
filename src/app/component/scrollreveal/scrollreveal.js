@@ -6,41 +6,25 @@ import { useEffect } from "react";
 const CSS = `
 body .sr-hide {
   opacity: 0;
-  translate: 0 30px;
-  filter: blur(8px);
+  translate: 0 24px;
   transition:
-    opacity 850ms cubic-bezier(.22,.61,.36,1) var(--sr-d, 0ms),
-    translate 850ms cubic-bezier(.22,.61,.36,1) var(--sr-d, 0ms),
-    scale 850ms cubic-bezier(.22,.61,.36,1) var(--sr-d, 0ms),
-    filter 850ms ease var(--sr-d, 0ms);
+    opacity 500ms ease var(--sr-d, 0ms),
+    translate 500ms cubic-bezier(.22,.61,.36,1) var(--sr-d, 0ms);
 }
 
 body .sr-off {
   transition: none !important;
 }
 
-body .sr-img {
-  scale: .96;
-}
-
-body .sr-sec {
-  filter: none;
-  translate: 0 40px;
-}
-
 body .sr-hide.sr-in {
   opacity: 1;
   translate: 0 0;
-  scale: 1;
-  filter: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   body .sr-hide {
     opacity: 1;
     translate: none;
-    scale: 1;
-    filter: none;
     transition: none;
   }
 }
@@ -77,16 +61,16 @@ export function setupReveal(root) {
       entries.forEach((entry) => {
         const el = entry.target;
 
+        // Đã hiện thì giữ nguyên, cuộn lên lại không phải chờ
         if (entry.isIntersecting) {
           el.classList.add("sr-in");
-        } else {
-          el.classList.remove("sr-in");
+          observer.unobserve(el);
         }
       });
     },
     {
       threshold: 0.01,
-      rootMargin: "0px 0px -4% 0px",
+      rootMargin: "0px 0px 8% 0px",
     }
   );
 

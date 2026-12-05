@@ -14,31 +14,52 @@ const SPEED = 60; // tốc độ cuộn, đơn vị pixel mỗi giây (tăng s�
 export default function AutoScroll({ active }) {
   const [playing, setPlaying] = useState(false);
   const [atEnd, setAtEnd] = useState(false);
-  const raf = useRef(0), pos = useRef(0), last = useRef(0), began = useRef(false), delay = useRef(0);
+  const raf = useRef(0), pos = useRef(0), set = useRef(0), last = useRef(0), max = useRef(0), began = useRef(false), delay = useRef(0), running = useRef(false);
 
-  const stop = () => { cancelAnimationFrame(raf.current); clearTimeout(delay.current); setPlaying(false); };
+  const stop = () => {
+    clearTimeout(delay.current);
+    cancelAnimationFrame(raf.current);
+    if (!running.current) return; // đã dừng thì không làm gì thêm, tránh khựng khi lăn chuột
+    running.current = false;
+    setPlaying(false);
+  };
+  // Chỉ đo chiều cao trang khi nó thay đổi, không đo ở mỗi khung hình
+  const measure = () => (max.current = document.documentElement.scrollHeight - window.innerHeight);
   const loop = (ts) => {
+    if (!running.current) return;
     if (!last.current) last.current = ts;
     const dt = Math.min(64, ts - last.current); last.current = ts;
-    if (Math.abs(window.scrollY - pos.current) > 4) { stop(); return; } // bạn tự cuộn → nhường quyền
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    pos.current = Math.min(max, pos.current + (SPEED * dt) / 1000);
-    window.scrollTo({ top: pos.current, behavior: "instant" });
-    if (pos.current >= max - 1) { stop(); return; }
+    if (Math.abs(window.scrollY - set.current) > 6) { stop(); return; } // bạn tự cuộn → nhường quyền
+    pos.current = Math.min(max.current, pos.current + (SPEED * dt) / 1000);
+    const y = Math.round(pos.current);
+    if (y !== set.current) { set.current = y; window.scrollTo({ top: y, behavior: "instant" }); }
+    if (pos.current >= max.current - 1) { stop(); return; }
     raf.current = requestAnimationFrame(loop);
   };
-  const start = () => { pos.current = window.scrollY; last.current = 0; setPlaying(true); raf.current = requestAnimationFrame(loop); };
+  const start = () => {
+    cancelAnimationFrame(raf.current);
+    measure();
+    pos.current = window.scrollY; set.current = window.scrollY; last.current = 0;
+    running.current = true; setPlaying(true);
+    raf.current = requestAnimationFrame(loop);
+  };
 
   useEffect(() => {
     if (!active) return;
     const user = (e) => { if (e.target && e.target.closest && e.target.closest("[data-autoscroll-btn]")) return; stop(); };
-    const onScroll = () => setAtEnd(window.scrollY >= document.documentElement.scrollHeight - window.innerHeight - 40);
+    const onScroll = () => setAtEnd(window.scrollY >= max.current - 40);
+    const sizes = new ResizeObserver(measure);
+    sizes.observe(document.body);
+    window.addEventListener("resize", measure);
     ["wheel", "touchstart", "keydown", "pointerdown", "focusin"].forEach((n) => window.addEventListener(n, user, { passive: true }));
     window.addEventListener("scroll", onScroll, { passive: true });
     if (AUTO_START && !began.current) { began.current = true; delay.current = setTimeout(start, START_DELAY); }
     return () => {
       ["wheel", "touchstart", "keydown", "pointerdown", "focusin"].forEach((n) => window.removeEventListener(n, user));
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", measure);
+      sizes.disconnect();
+      running.current = false;
       cancelAnimationFrame(raf.current); clearTimeout(delay.current);
     };
   }, [active]);
@@ -49,7 +70,7 @@ export default function AutoScroll({ active }) {
     <button
       data-autoscroll-btn
       onClick={onClick}
-      style={{ position: "fixed", right: 14, bottom: 16, zIndex: 45, padding: "9px 16px", borderRadius: 22, border: "1px solid #d9b96c", background: "rgba(255,250,240,.92)", color: "#7a5a43", fontSize: "1.3rem", letterSpacing: ".08em", boxShadow: "0 6px 16px rgba(90,60,30,.2)", backdropFilter: "blur(6px)", cursor: "pointer", fontFamily: "inherit" }}
+      style={{ position: "fixed", right: 14, bottom: 16, zIndex: 45, padding: "9px 16px", borderRadius: 22, border: "1px solid #d9b96c", background: "rgba(255,250,240,.92)", color: "#7a5a43", fontSize: "1.3rem", letterSpacing: ".08em", boxShadow: "0 6px 16px rgba(90,60,30,.2)", cursor: "pointer", fontFamily: "inherit" }}
     >
       {atEnd ? "↑ Về đầu trang" : playing ? "❚❚ Dừng cuộn" : "▼ Tự cuộn"}
     </button>

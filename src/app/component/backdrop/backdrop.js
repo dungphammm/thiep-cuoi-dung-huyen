@@ -171,15 +171,19 @@ export default function Backdrop() {
     const prebuild = (i) => { if (i < N) timer = setTimeout(() => { get(i); prebuild(i + 1); }, 400); };
     const resize = () => {
       if (w && Math.abs(innerWidth - w) < 2 && Math.abs(innerHeight - h) < 140) return;
-      w = innerWidth; h = innerHeight; dpr = Math.max(1, Math.min(devicePixelRatio || 1, 2, Math.sqrt(4e6 / (w * h))));
+      w = innerWidth; h = innerHeight; dpr = Math.max(1, Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(2e6 / (w * h))));
       cv.width = w * dpr; cv.height = h * dpr; bufs = []; S.cards = {}; get(0); clearTimeout(timer); prebuild(1); dirty = true;
     };
     // Tải xong font thì dựng lại để chữ đúng kiểu
     if (document.fonts) Promise.all([document.fonts.load('500 40px "Bodoni Moda"'), document.fonts.load('italic 400 40px "Playfair Display"'), document.fonts.load('500 12px "Playfair Display"')]).then(() => { bufs = []; dirty = true; }).catch(() => {});
+    // Chỉ đo chiều cao trang khi nó đổi, tránh ép trình duyệt tính lại bố cục mỗi khung hình
+    let max = 1;
+    const sizes = new ResizeObserver(() => { max = Math.max(1, document.documentElement.scrollHeight - innerHeight); dirty = true; });
+    sizes.observe(document.body);
     const draw = () => {
       raf = requestAnimationFrame(draw);
       if (!dirty) return; dirty = false;
-      const max = Math.max(1, document.documentElement.scrollHeight - innerHeight), p = Math.min(1, Math.max(0, scrollY / max));
+      const p = Math.min(1, Math.max(0, scrollY / max));
       const f = p * (N - 1), i0 = Math.min(N - 1, Math.floor(f)), i1 = Math.min(N - 1, i0 + 1), u = f - i0, e = u * u * (3 - 2 * u);
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.drawImage(get(i0), 0, 0);
       if (e > 0.01 && i1 !== i0) { ctx.globalAlpha = e; ctx.drawImage(get(i1), 0, 0); ctx.globalAlpha = 1; }
@@ -190,7 +194,7 @@ export default function Backdrop() {
     const onScroll = () => (dirty = true), onResize = () => resize();
     resize(); raf = requestAnimationFrame(draw);
     addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onResize);
-    return () => { cancelAnimationFrame(raf); clearTimeout(timer); removeEventListener("scroll", onScroll); removeEventListener("resize", onResize); };
+    return () => { sizes.disconnect(); cancelAnimationFrame(raf); clearTimeout(timer); removeEventListener("scroll", onScroll); removeEventListener("resize", onResize); };
   }, []);
   return <canvas ref={ref} style={{ position: "fixed", inset: 0, width: "100%", height: "100%", zIndex: -1, pointerEvents: "none" }} />;
 }

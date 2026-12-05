@@ -8,7 +8,7 @@ const cx = classNames.bind(styles);
 function Chacracter({ data = {} }) {
   const ref = useRef(null);
 
-  const isInView = useInView(ref, { once: false });
+  const isInView = useInView(ref, { once: true });
   return (
     <div className={cx("profile")} key={data.title} ref={ref}>
       <div className={cx("large-img-box")}>

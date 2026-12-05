@@ -243,35 +243,6 @@
   position: relative;
   overflow: hidden;
 
-  &::before {
-    content: "";
-    width: 120%;
-    height: 100%;
-    position: absolute;
-    top: 0;
-    left: 0;
-    padding-left: 100px;
-    opacity: 1;
-    z-index: 1;
-    background: url("https://s3-us-west-2.amazonaws.com/s.cdpn.io/662025/scratch.png")
-      repeat center center;
-    -webkit-animation: scratch 0.45s steps(1) infinite;
-    animation: scratch 2s steps(1) infinite;
-  }
-
-  &::after {
-    content: "";
-    background-image: url("https://upload.wikimedia.org/wikipedia/commons/7/76/1k_Dissolve_Noise_Texture.png");
-    height: 300%;
-    width: 300%;
-    position: absolute;
-    bottom: 0;
-    top: 0;
-    right: 0;
-    left: 0;
-    opacity: 0.1;
-    animation: animateGrain 1s steps(10) infinite;
-  }
 }
 
 .slide-selector {

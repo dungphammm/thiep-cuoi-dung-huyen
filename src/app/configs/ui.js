@@ -176,6 +176,13 @@ const timerSection = {
 // final section
 
 const finalSection = {
+  // ===== ẢNH LỚN TRONG KHUNG "THANK YOU" CUỐI THIỆP =====
+  // Chép ảnh bạn chọn vào public/images/ rồi ghi tên file vào "photo"
+  cover: {
+    photo: "/images/thanks.jpg",
+    position: "center 50%", // dời ảnh: "center 20%" thấy phần trên, "center 80%" thấy phần dưới
+    zoom: 1, // phóng to: 1 là nguyên khung, 1.3 là to hơn 30%
+  },
   images: [photo(17), photo(18), photo(19), photo(20)],
 };
 

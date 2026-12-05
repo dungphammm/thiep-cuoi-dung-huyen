@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import classNames from "classnames/bind";
 import { FaGift } from "react-icons/fa";
-import { useRouter } from "next/navigation";
 import Confetti from "react-dom-confetti";
 
 import styles from "./guestbook.module.scss";
@@ -37,12 +36,11 @@ const RSVP_API_LINK = WISH_API_LINK
   : "";
 
 function GuestBook({ fName }) {
-  const router = useRouter();
   const viewRef = useRef(null);
 
   // Cho phép hiệu ứng ảnh chạy lại khi cuộn lên/xuống
   const isInViewBox = useInView(viewRef, {
-    once: false,
+    once: true,
     amount: 0.15,
   });
 
@@ -187,6 +185,13 @@ function GuestBook({ fName }) {
         );
       }
 
+      
+      // Báo cho dải lời chúc hiện ngay lời vừa gửi
+      window.dispatchEvent(
+        new CustomEvent("wish-sent", {
+          detail: { name, wish: content, createdAt: new Date().toISOString() },
+        })
+      );
       setWish("");
       setLastPick("");
       setWishSent(true);
@@ -209,7 +214,7 @@ function GuestBook({ fName }) {
 
   // Cấu hình chung cho hiệu ứng cuộn
   const revealViewport = {
-    once: false,
+    once: true,
     amount: 0.15,
   };
 
@@ -532,37 +537,13 @@ function GuestBook({ fName }) {
           </div>
         </motion.section>
 
-        {/* ================= XEM LỜI CHÚC ================= */}
-        <motion.div
-          className={cx("viewWishesWrap")}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{
-            once: false,
-            amount: 0.1,
-          }}
-          transition={revealTransition}
-        >
-          <button
-            type="button"
-            className={cx("viewWishesButton")}
-            onClick={() =>
-              router.push(`/wish?name=${encodeURIComponent(name)}`)
-            }
-          >
-            <span className={cx("bookIcon")}>❧</span>
-            <span>XEM LỜI CHÚC</span>
-            <span className={cx("bookIcon")}>❧</span>
-          </button>
-        </motion.div>
-
         {/* ================= QUÀ MỪNG CƯỚI ================= */}
         <motion.section
           className={cx("giftCard")}
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{
-            once: false,
+            once: true,
             amount: 0.2,
           }}
           transition={revealTransition}

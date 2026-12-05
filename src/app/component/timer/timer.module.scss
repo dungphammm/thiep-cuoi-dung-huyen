@@ -26,8 +26,6 @@
   border: 5px double #b99a6b;
   border-radius: 20px 20px 0 0;
   background: rgba(255, 250, 243, 0.58);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 
 .head {
@@ -97,8 +95,6 @@
   border-top: none;
   border-radius: 0 0 20px 20px;
   background: rgba(255, 250, 243, 0.58);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 
 .today {

@@ -1,0 +1,31 @@
+.frame{position:relative;width:min(96vw,940px);min-width:0;margin:26px auto;padding:30px 8px 28px;overflow:hidden;border-radius:28px;
+  background:linear-gradient(165deg,rgba(255,253,248,.82),rgba(251,242,231,.66) 55%,rgba(255,250,243,.82));
+  box-shadow:0 22px 48px -26px rgba(96,62,32,.5),inset 0 0 40px rgba(214,178,112,.14)}
+.line{position:absolute;pointer-events:none;background:linear-gradient(90deg,#a9803a,#f1dc9f,#b8924a);transition:transform 1.4s cubic-bezier(.65,0,.25,1) .1s}
+.top,.bottom{left:24px;right:24px;height:1.5px;transform:scaleX(0)}
+.top{top:9px}.bottom{bottom:9px}
+.left,.right{top:24px;bottom:24px;width:1.5px;transform:scaleY(0);background:linear-gradient(#a9803a,#f1dc9f,#b8924a)}
+.left{left:9px}.right{right:9px}
+.on .line{transform:none}
+.corner{position:absolute;width:clamp(54px,15vw,96px);fill:none;stroke:#b68d45;stroke-width:1.3;stroke-linecap:round;pointer-events:none;z-index:2;
+  path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2s ease .3s}
+  circle{fill:#c9a24d;stroke:none;opacity:0;transition:opacity .6s 1.8s}}
+.on .corner path{stroke-dashoffset:0}
+.on .corner circle{opacity:1}
+.tl{top:3px;left:3px}
+.tr{top:3px;right:3px;transform:scaleX(-1)}
+.bl{bottom:3px;left:3px;transform:scaleY(-1)}
+.br{bottom:3px;right:3px;transform:scale(-1)}
+.head{text-align:center;padding:0 30px 6px;color:#8b2f3c}
+.crest{display:block;width:min(56%,220px);margin:0 auto;fill:none;stroke:#b68d45;stroke-width:1.2;stroke-linecap:round;
+  path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s ease .2s}}
+.on .crest path{stroke-dashoffset:0}
+.eyebrow{display:block;margin-top:6px;font-family:"Playfair Display",serif;font-size:1.05rem;letter-spacing:.42em;text-transform:uppercase;color:#a8845a;opacity:0;transition:opacity 1s .3s}
+.on .eyebrow{opacity:1}
+.title{display:block;font-family:"Great Vibes",cursive;font-size:clamp(3.6rem,10vw,5.6rem);line-height:1.35}
+.word{display:inline-block;margin:0 .14em;opacity:0}
+.on .word{animation:fly 1.3s cubic-bezier(.2,.9,.25,1.25) both}
+@keyframes fly{from{opacity:0;transform:translate3d(-30px,40px,0) rotate(-14deg) scale(.7)}to{opacity:1;transform:none}}
+.body{width:100%;min-width:0;display:flex;flex-direction:column;align-items:center}
+.seal{margin-top:14px;text-align:center;font-size:1.6rem;letter-spacing:.5em;color:#b68d45}
+@media (prefers-reduced-motion:reduce){.line{transform:none;transition:none}.corner path,.crest path{stroke-dashoffset:0;transition:none}.word,.eyebrow{opacity:1;animation:none!important}}

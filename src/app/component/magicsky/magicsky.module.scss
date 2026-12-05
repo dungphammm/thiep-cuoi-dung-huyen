@@ -1,0 +1,35 @@
+// Chỉ dùng transform và opacity nên bay mượt, không làm khựng lúc cuộn
+.sky{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none;
+  i{position:absolute;font-style:normal}}
+.petal{top:-30px;width:13px;height:17px;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#fff3f1,#eeb7b9);opacity:.8;animation:fall linear infinite}
+.heart{bottom:-30px;color:#d9828f;opacity:0;animation:rise linear infinite}
+.spark{color:#d4ac55;font-size:12px;opacity:0;animation:twinkle 4.8s ease-in-out infinite}
+.butterfly{position:absolute;left:0;top:0;width:34px;will-change:transform;
+  svg{display:block;width:100%;overflow:visible}
+  path{fill:#f4dfae;stroke:#a8803c;stroke-width:1;opacity:.9}
+  line{stroke:#6e5336;stroke-width:2;stroke-linecap:round}}
+.wings{animation:flap .34s ease-in-out infinite alternate}
+.b0{animation:wander0 24s ease-in-out infinite}
+.b1{animation:wander1 31s ease-in-out -9s infinite;width:26px}
+@keyframes fall{
+  0%{transform:translate3d(0,0,0) rotate(0)}
+  50%{transform:translate3d(46px,55vh,0) rotate(220deg)}
+  100%{transform:translate3d(-18px,110vh,0) rotate(430deg)}}
+@keyframes rise{
+  0%{transform:translate3d(0,0,0);opacity:0}
+  15%{opacity:.7}
+  55%{transform:translate3d(-28px,-55vh,0) rotate(-14deg)}
+  100%{transform:translate3d(22px,-108vh,0) rotate(14deg);opacity:0}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1.3) rotate(45deg)}}
+@keyframes flap{from{transform:scaleX(1)}to{transform:scaleX(.3)}}
+@keyframes wander0{
+  0%{transform:translate3d(-60px,70vh,0) rotate(35deg)}
+  35%{transform:translate3d(55vw,42vh,0) rotate(55deg)}
+  65%{transform:translate3d(30vw,22vh,0) rotate(-30deg)}
+  100%{transform:translate3d(110vw,8vh,0) rotate(50deg)}}
+@keyframes wander1{
+  0%{transform:translate3d(105vw,30vh,0) rotate(-45deg)}
+  40%{transform:translate3d(42vw,60vh,0) rotate(-65deg)}
+  70%{transform:translate3d(62vw,34vh,0) rotate(25deg)}
+  100%{transform:translate3d(-60px,16vh,0) rotate(-40deg)}}
+@media (prefers-reduced-motion:reduce){.sky{display:none}}

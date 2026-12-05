@@ -2,7 +2,6 @@
 import styles from "./disk.module.scss";
 import classNames from "classnames/bind";
 import { useEffect, useRef, useContext } from "react";
-import sound from "@/app/static/sound.mp3";
 import { MultiContext } from "@/app/context";
 
 const cx = classNames.bind(styles);
@@ -17,7 +16,7 @@ function Disk() {
   const handleOpenAudio = () => {
     if (isOpenMusic === false) {
       dispatch({ type: "TURN_ON" });
-      ref.current.play();
+      ref.current.play().catch(() => {});
     } else {
       dispatch({ type: "TURN_OFF" });
       ref.current.pause();
@@ -26,7 +25,7 @@ function Disk() {
 
   useEffect(() => {
     if (ref.current && isOpenMusic && ref.current.paused) {
-      ref.current.play();
+      ref.current.play().catch(() => {});
     }
   }, [isOpenMusic]);
   return (
@@ -34,7 +33,7 @@ function Disk() {
       className={cx("music", isOpenMusic && "rotate")}
       onClick={handleOpenAudio}
     >
-      <audio src={sound} ref={ref} />
+      <audio src="/sound.mp3" ref={ref} loop preload="auto" />
     </div>
   );
 }

@@ -1,0 +1,20 @@
+.wall{width:100%;min-width:0;padding:48px 0 40px;text-align:center;color:#332d2a}
+.script{font-family:"Great Vibes",cursive;font-size:5.4rem;line-height:1.2;color:#a0604f}
+.heading{margin:0 12px 26px;font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.25}
+.empty{padding:0 20px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:2rem}
+.viewport{width:100%;overflow:hidden}
+// Mỗi thẻ có lề phải bằng nhau nên trượt đúng 50% là nối vòng liền mạch
+.track{display:flex;width:max-content;padding:4px 0}
+.run{animation:slide linear infinite;will-change:transform}
+.still{width:100%;justify-content:safe center;overflow-x:auto;padding-left:16px}
+.paused,.viewport:active .run{animation-play-state:paused}
+@media (hover:hover){.viewport:hover .run{animation-play-state:paused}}
+@keyframes slide{to{transform:translate3d(-50%,0,0)}}
+.card{flex:none;display:flex;flex-direction:column;width:270px;height:360px;margin-right:16px;padding:18px 22px 22px;text-align:left;
+  border:1px solid #dcc0b0;border-radius:22px;background:linear-gradient(160deg,#fdf8f3,#f6ebe3)}
+.quote{display:flex;align-items:center;justify-content:center;gap:16px;height:34px;margin-bottom:12px;font-family:"Playfair Display",serif;font-size:4.4rem;line-height:1;color:#b88f74;
+  &::before,&::after{content:"";width:56px;height:1px;background:#c49b84}}
+.text{flex:1;min-height:0;overflow-y:auto;overflow-wrap:anywhere;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.8rem;line-height:1.5}
+.name{padding-top:14px;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.8rem;color:#a0594a;overflow-wrap:anywhere;
+  &::before{content:"";display:block;width:110px;height:1px;margin-bottom:14px;background:#d3a58d}}
+@media (prefers-reduced-motion:reduce){.run{animation:none}.viewport{overflow-x:auto}}
