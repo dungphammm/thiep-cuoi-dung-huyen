@@ -90,3 +90,57 @@ a {
 ::-webkit-scrollbar-thumb:hover {
   background: #555;
 }
+
+/* =====================================================
+   KHÔI PHỤC ẢNH CƯỚI MÀU GỐC
+   Áp dụng cho album, gallery và ảnh trong thiệp
+===================================================== */
+
+/* Gỡ bộ lọc đen trắng trên toàn trang */
+body,
+body * {
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+
+/* Ảnh trong gallery */
+img,
+figure img {
+  filter: none !important;
+  -webkit-filter: none !important;
+  mix-blend-mode: normal !important;
+}
+
+/* Ảnh album lớn */
+.slick-slider,
+.slick-list,
+.slick-track,
+.slick-slide,
+.slick-slide > div,
+.slick-slide img {
+  filter: none !important;
+  -webkit-filter: none !important;
+  mix-blend-mode: normal !important;
+}
+
+/* Khung ảnh cuộn phim */
+.slick-slide img,
+.monitor img,
+.selector img {
+  opacity: 1 !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+
+/* Ảnh gallery */
+figure img {
+  opacity: 1 !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+
+/* Nền canvas không bị chuyển màu */
+canvas {
+  filter: none !important;
+  -webkit-filter: none !important;
+}

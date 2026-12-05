@@ -1,3 +1,4 @@
+
 .wrapper {
   max-width: 1200px;
   width: 100%;
@@ -13,6 +14,7 @@
   justify-content: center;
   align-items: flex-end;
   padding: 4px;
+
   .content {
     display: flex;
     flex-direction: column;
@@ -28,10 +30,10 @@
     flex: 1;
   }
 
- .title::before {
-  content: "";
-  display: block;
-}
+  .title::before {
+    content: "";
+    display: block;
+  }
 
   .title .text {
     display: block;
@@ -40,6 +42,7 @@
     line-height: 1;
     letter-spacing: 2px;
     font-family: Brush;
+    color: #806044;
   }
 
   .title .text:nth-child(2) {
@@ -92,6 +95,7 @@
   }
 }
 
+/* Khung album chính */
 .container {
   margin-top: 48px;
   max-width: 980px;
@@ -99,22 +103,38 @@
   min-height: 100px;
   margin: 24px;
   overflow-x: hidden;
+  padding: 12px;
+  border-radius: 26px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 252, 246, 0.92),
+    rgba(242, 229, 215, 0.9)
+  );
+  border: 1px solid rgba(174, 139, 102, 0.3);
+  box-shadow:
+    0 15px 40px rgba(87, 62, 42, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
+/* Hiệu ứng vân phim */
 @keyframes animateGrain {
   0%,
   100% {
     transform: translate(0, 0);
   }
+
   10% {
     transform: translate(-5%, -10%);
   }
+
   20% {
     transform: translate(-15%, -20%);
   }
+
   30% {
     transform: translate(-5%, -10%);
   }
+
   40% {
     transform: translate(-15%, -20%);
   }
@@ -122,20 +142,21 @@
   50% {
     transform: translate(-5%, -10%);
   }
+
   60% {
     transform: translate(-15%, -20%);
   }
+
   70% {
     transform: translate(-5%, -10%);
   }
+
   80% {
     transform: translate(-15%, -20%);
   }
+
   90% {
     transform: translate(-5%, -10%);
-  }
-  100% {
-    transform: translate(-15%, -20%);
   }
 }
 
@@ -186,7 +207,6 @@
   }
 }
 
-// Long Scratches
 @keyframes inner-scratch {
   0% {
     transform: translateX(0);
@@ -236,41 +256,56 @@
   }
 }
 
+/* Ảnh lớn */
 .slide-monitor {
   width: 100%;
-  background-color: black;
-  border-radius: 24px;
+  background: linear-gradient(145deg, #f9f0e6, #eee0d0);
+  border: 1px solid rgba(174, 139, 102, 0.35);
+  border-radius: 20px;
   position: relative;
   overflow: hidden;
-
-}
-
-.slide-selector {
-  margin-top: 12px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  box-shadow:
+    inset 0 0 25px rgba(174, 139, 102, 0.08),
+    0 5px 18px rgba(87, 62, 42, 0.08);
 }
 
 .monitor {
   text-align: center;
   height: 400px;
   width: 100%;
-  padding: 12px;
+  padding: 14px;
   border-radius: 12px;
+  background: transparent;
 
   .monitor-img {
     width: 100%;
     height: 100%;
     object-fit: contain;
+    filter: none;
+    border-radius: 8px;
   }
 }
 
+/* Dải ảnh nhỏ dạng cuộn phim */
 .slide-selector {
-  background-color: black;
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(
+    180deg,
+    #f4e8da 0%,
+    #ead9c7 50%,
+    #f4e8da 100%
+  );
+  border: 1px solid rgba(166, 127, 88, 0.32);
+  border-radius: 16px;
   position: relative;
   overflow: hidden;
   padding: 12px 0;
+  box-shadow:
+    inset 0 2px 8px rgba(120, 83, 52, 0.06),
+    0 4px 12px rgba(87, 62, 42, 0.06);
 }
 
 .selector {
@@ -283,19 +318,29 @@
   cursor: pointer;
   aspect-ratio: 1;
   overflow: hidden;
-
-  // margin: 0 20px;
+  padding: 0 5px;
 
   .selector-img {
     max-width: 200px;
     max-height: 200px;
-    margin: 0 4px;
-    width: 100%;
+    margin: 0 auto;
+    width: calc(100% - 8px);
     height: 100%;
-    padding: 20px 0;
-    border-top: 8px dashed #fff;
-    border-bottom: 8px dashed #fff;
+    padding: 14px 0;
+    border-top: 7px dashed #c4a27e;
+    border-bottom: 7px dashed #c4a27e;
     object-fit: cover;
+    filter: none;
+    transition:
+      transform 0.4s ease,
+      border-color 0.4s ease,
+      box-shadow 0.4s ease;
+  }
+
+  &:hover .selector-img {
+    transform: scale(1.04);
+    border-color: #a98763;
+    box-shadow: 0 4px 14px rgba(89, 61, 39, 0.13);
   }
 }
 
@@ -303,32 +348,37 @@
   0% {
     transform: scale(0.8);
   }
+
   50% {
     transform: scale(1);
   }
+
   100% {
     transform: scale(0.8);
   }
 }
 
+/* Nút xem toàn bộ album */
 .btn {
   margin: 24px 0;
   font-family: Text;
   text-transform: uppercase;
   font-size: 2rem;
   background-color: transparent;
-  color: #333;
+  color: #826448;
   border: none;
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
   animation: zoom 2s infinite cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  text-decoration: none;
+  transition: color 0.3s ease;
 
   &:hover {
     animation: none;
     cursor: pointer;
-    color: var(--primary);
+    color: #a17b53;
     font-weight: bold;
   }
 }
@@ -336,8 +386,8 @@
 .btn::before {
   content: "";
   width: 100px;
-  height: 2px;
-  background-color: #333;
+  height: 1px;
+  background-color: #b99a78;
   position: absolute;
   left: -120px;
 }
@@ -345,12 +395,13 @@
 .btn:after {
   content: "";
   width: 100px;
-  height: 2px;
-  background-color: #333;
+  height: 1px;
+  background-color: #b99a78;
   position: absolute;
   right: -120px;
 }
 
+/* Tablet và điện thoại */
 @media (max-width: 670px) {
   .header .side-img-wrap {
     margin-left: -40px;
@@ -375,7 +426,6 @@
   }
 
   .header .title .text {
-    // font-size: 2rem;
     margin-top: 20px;
   }
 
@@ -392,9 +442,20 @@
     max-height: 200px;
 
     .selector-img {
-      border-top: 5px dashed #fff;
-      border-bottom: 5px dashed #fff;
+      border-top-width: 5px;
+      border-bottom-width: 5px;
     }
+  }
+
+  .container {
+    margin: 18px 10px;
+    width: calc(100% - 20px);
+    padding: 8px;
+  }
+
+  .monitor {
+    height: 340px;
+    padding: 10px;
   }
 }
 
@@ -402,7 +463,52 @@
   .header .title {
     margin-bottom: 12px;
   }
+
   .header .title .text {
     font-size: 4rem;
+  }
+
+  .monitor {
+    height: 280px;
+    padding: 8px;
+  }
+
+  .slide-monitor {
+    border-radius: 14px;
+  }
+
+  .slide-selector {
+    border-radius: 12px;
+    padding: 8px 0;
+  }
+
+  .selector {
+    min-width: 120px;
+    min-height: 120px;
+    max-width: 150px;
+    max-height: 150px;
+
+    .selector-img {
+      padding: 10px 0;
+      border-top-width: 4px;
+      border-bottom-width: 4px;
+    }
+  }
+
+  .btn {
+    font-size: 1.5rem;
+  }
+
+  .btn::before,
+  .btn::after {
+    width: 45px;
+  }
+
+  .btn::before {
+    left: -58px;
+  }
+
+  .btn::after {
+    right: -58px;
   }
 }

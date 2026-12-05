@@ -70,10 +70,10 @@ export default function Home() {
       {stage === "done" && <MagicSky />}
       {opened && (
         <>
-          <SectionFrame eyebrow="The couple" title="Chuyện đôi mình">
+          <SectionFrame eyebrow="The couple" >
             <Profile />
           </SectionFrame>
-          <SectionFrame eyebrow="Love story" title="Lời yêu thương">
+          <SectionFrame eyebrow="Love story" >
             <PaperText>
               “Tình cảm ấy, chẳng cần cứ phải hét to lên cho cả thế giới biết, chỉ
               cần thủ thỉ cho một người là cả thế giới của mình nghe là đủ rồi.
@@ -81,25 +81,25 @@ export default function Home() {
               nhau, nắm tay nhau, rung động vì nhau. Cứ thế thôi là đủ rồi!”
             </PaperText>
           </SectionFrame>
-          <SectionFrame eyebrow="Gallery" title="Khoảnh khắc ngọt ngào">
+          <SectionFrame eyebrow="Gallery">
             <Gallery title="The Album of Love" rows={galleryRows.slice(0, 3)} />
           </SectionFrame>
-          <SectionFrame eyebrow="Save the date" title="Ngày chung đôi">
+          <SectionFrame eyebrow="Save the date">
             <Invitation />
           </SectionFrame>
-          <SectionFrame eyebrow="Memories" title="Bên nhau mãi">
+          <SectionFrame eyebrow="Memories">
             <Gallery rows={galleryRows.slice(3)} />
           </SectionFrame>
-          <SectionFrame eyebrow="Our album" title="Trao nhau yêu thương">
+          <SectionFrame eyebrow="Our album">
             <Album name={name}></Album>
           </SectionFrame>
-          <SectionFrame eyebrow="Guest book" title="Gửi đến chúng mình">
+          <SectionFrame eyebrow="Guest book" >
             <GuestBook fName={name} />
           </SectionFrame>
-          <SectionFrame eyebrow="Countdown" title="Đếm từng giây">
+          <SectionFrame eyebrow="Countdown">
             <Timer />
           </SectionFrame>
-          <SectionFrame eyebrow="With love" title="Lời tri ân">
+          <SectionFrame eyebrow="With love">
             <Final />
           </SectionFrame>
           <SectionFrame eyebrow="Best wishes">
