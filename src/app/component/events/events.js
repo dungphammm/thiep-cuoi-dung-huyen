@@ -56,17 +56,27 @@ export default function Events() {
           </h4>
 
           <p className={cx("when")}>
-            Được tổ chức vào lúc{" "}
+            Được tổ chức vào lúc
+            <br />
             <span
               style={{
                 fontSize: "1.8em",
+                display: "inline-block",
+                marginTop: "6px",
               }}
             >
               {e.time.time} - {e.time.full.split(",")[0]}
             </span>
           </p>
 
-          <p className={cx("date", "bodoniDate")}>
+          <p
+            className={cx("date")}
+            style={{
+              fontFamily: "'Cinzel', serif",
+              fontWeight: 800,
+              letterSpacing: "0.04em",
+            }}
+          >
             {e.time.date.replace("/", ".")}.{e.time.year}
           </p>
 

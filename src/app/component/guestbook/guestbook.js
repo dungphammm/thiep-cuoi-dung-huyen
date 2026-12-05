@@ -1,388 +1,603 @@
-import styles from "./guestbook.module.scss";
-import classNames from "classnames/bind";
-import { motion, AnimatePresence, useInView } from "framer-motion";
+
+"use client";
 
 import { useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence, useInView } from "framer-motion";
+import classNames from "classnames/bind";
+import { FaGift } from "react-icons/fa";
+import { useRouter } from "next/navigation";
+import Confetti from "react-dom-confetti";
+
+import styles from "./guestbook.module.scss";
 import GiftModal from "../giftmodal";
 import Sad from "@/app/icons/sad";
 import Angry from "@/app/icons/angry";
 import Love from "@/app/icons/love";
-
-import Confetti from "react-dom-confetti";
-import { useDebounce } from "@/app/helper";
-import validation from "@/app/helper/validation";
-import { useRouter } from "next/navigation";
 import {
   configConfetti,
   guestbookSection,
   WISH_API_LINK,
 } from "@/app/configs/ui";
+
 const cx = classNames.bind(styles);
 
-// ===== GỢI Ý LỜI CHÚC: thêm / sửa / xóa tùy ý (mỗi câu từ 20 đến 300 ký tự) =====
 const WISH_IDEAS = [
   "Chúc hai bạn trăm năm hạnh phúc, mãi yêu thương nhau như ngày đầu!",
   "Chúc tình yêu của hai bạn mãi ngọt ngào, đong đầy hạnh phúc và bình an.",
   "Mong hai bạn luôn thấu hiểu, sẻ chia và đồng hành cùng nhau suốt cuộc đời.",
   "Chúc hai bạn vạn sự như ý, gia đình hạnh phúc!",
   "Chúc cô dâu chú rể một hành trình mới thật rực rỡ.",
-  "Rất vui được chứng kiến ngày trọng đại của hai bạn.!",
-  "Gia đình mình xin chúc mừng hạnh phúc của hai cháu. ",
-  "Chúc hai bạn trăm năm hạnh phúc, Chúc tình yêu này nở hoa mỗi ngày!",
+  "Rất vui được chứng kiến ngày trọng đại của hai bạn!",
+  "Gia đình mình xin chúc mừng hạnh phúc của hai cháu.",
+  "Chúc hai bạn trăm năm hạnh phúc, tình yêu luôn nở hoa mỗi ngày!",
 ];
 
-function GuestBook({ fName }) {
-  const ref = useRef();
-  const viewRef = useRef();
-  const isInView = useInView(ref, { once: true });
-  const isInViewBox = useInView(viewRef, { once: false });
-  const [isOpenGift, setIsOpenGift] = useState(false);
-  const router = useRouter();
+const RSVP_API_LINK = WISH_API_LINK
+  ? WISH_API_LINK.replace(/\/wishes\/?$/, "/rsvps")
+  : "";
 
-  const name = fName === "You" ? "Khách mời" : fName; // tên lấy từ link mời
-  const [side, setSide] = useState(null);
+function GuestBook({ fName }) {
+  const router = useRouter();
+  const viewRef = useRef(null);
+
+  // Cho phép hiệu ứng ảnh chạy lại khi cuộn lên/xuống
+  const isInViewBox = useInView(viewRef, {
+    once: false,
+    amount: 0.15,
+  });
+
+  const name = !fName || fName === "You" ? "Khách mời" : fName;
+
+  const [isOpenGift, setIsOpenGift] = useState(false);
+
+  // RSVP
+  const [side, setSide] = useState("");
+  const [willArrive, setWillArrive] = useState("");
+  const [rsvpSending, setRsvpSending] = useState(false);
+  const [rsvpSaved, setRsvpSaved] = useState(false);
+
+  // Lời chúc
   const [wish, setWish] = useState("");
-  const [willArrive, setWillArrive] = useState(null);
   const [lastPick, setLastPick] = useState("");
-  const [sending, setSending] = useState(false);
   const [openIdeas, setOpenIdeas] = useState(false);
+  const [wishSending, setWishSending] = useState(false);
+  const [wishSent, setWishSent] = useState(false);
 
   const [active, setActive] = useState(false);
 
-  const handleChangeRadio = (type) => {
-    setWillArrive(type);
-  };
+  useEffect(() => {
+    if (!active) return;
 
-  // Chọn gợi ý: ô trống hoặc đang là gợi ý trước -> thay; đang tự viết -> nối thêm
-  const pick = (s) => {
-    setWish((cur) =>
-      cur.trim() === "" || cur === lastPick ? s : `${cur.trim()} ${s}`
+    const timer = setTimeout(() => setActive(false), 3000);
+
+    return () => clearTimeout(timer);
+  }, [active]);
+
+  const pick = (sentence) => {
+    setWish((current) =>
+      current.trim() === "" || current === lastPick
+        ? sentence
+        : `${current.trim()} ${sentence}`
     );
-    setLastPick(s);
+
+    setLastPick(sentence);
+    setWishSent(false);
     setOpenIdeas(false);
   };
 
-  const handleSendMessage = useDebounce(() => {
+  // Xác nhận tham dự
+  const handleConfirmAttendance = async () => {
     if (!side) {
-      alert("Vui lòng chọn bạn là khách nhà trai hay nhà gái");
+      alert("Vui lòng chọn Khách nhà trai hoặc Khách nhà gái.");
       return;
     }
-    const isValid = validation({ name, wish, isAttend: willArrive });
-    if (!isValid) return;
 
-    const now = new Date();
-    const last = new Date(guestbookSection.time);
-    if (now.getTime() > last.getTime()) {
-      alert("Hết thời gian chúc mừng");
+    if (!willArrive) {
+      alert("Vui lòng chọn trạng thái tham dự.");
       return;
     }
-    if (!WISH_API_LINK) {
+
+    if (!RSVP_API_LINK || RSVP_API_LINK === WISH_API_LINK) {
       alert(
-        "Chưa cấu hình nơi lưu lời chúc. Hãy điền WISH_API_LINK trong src/app/configs/ui.js"
+        "Chưa cấu hình API xác nhận tham dự. Hãy tạo resource rsvps trên MockAPI và kiểm tra WISH_API_LINK."
       );
       return;
     }
 
-    setSending(true);
-    fetch(WISH_API_LINK, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, wish, isAttend: willArrive, side }),
-    })
-      .then(async (response) => {
-        if (!response.ok) {
-          const body = await response.text();
-          throw new Error(`HTTP ${response.status} ${body.slice(0, 120)}`);
-        }
-        return response.json();
-      })
-      .then(() => {
-        setWish("");
-        setLastPick("");
-        setWillArrive(null);
-        setActive(true);
-      })
-      .catch((error) => {
-        console.error("Lỗi gửi lời chúc:", error);
-        alert("Gửi lời chúc chưa được. Chi tiết lỗi: " + error.message);
-      })
-      .finally(() => setSending(false));
-  }, 1300);
+    setRsvpSending(true);
 
-  useEffect(() => {
-    const timeout = setTimeout(() => {
-      if (active) {
-        setActive(false);
+    try {
+      const response = await fetch(RSVP_API_LINK, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          side,
+          isAttend: willArrive,
+          createdAt: new Date().toISOString(),
+        }),
+      });
+
+      if (!response.ok) {
+        const message = await response.text();
+        throw new Error(
+          `HTTP ${response.status}: ${message.slice(0, 150)}`
+        );
       }
-    }, 3000);
 
-    return () => {
-      clearTimeout(timeout);
-    };
-  }, [active]);
-
-  const renderIcon = (type) => {
-    return type !== null && type === "yes" ? (
-      <Love className={cx("emoij")} />
-    ) : type === "no" ? (
-      <Sad className={cx("emoij")} />
-    ) : type === "or" ? (
-      <Angry className={cx("emoij")} />
-    ) : (
-      ""
-    );
+      setRsvpSaved(true);
+      setActive(true);
+    } catch (error) {
+      console.error("Lỗi lưu xác nhận tham dự:", error);
+      alert("Xác nhận chưa thành công: " + error.message);
+    } finally {
+      setRsvpSending(false);
+    }
   };
 
-  const gold = "#d9b96c";
+  // Gửi lời chúc
+  const handleSendWish = async () => {
+    const content = wish.trim();
+
+    if (!content) {
+      alert("Bạn hãy viết lời chúc trước khi gửi nhé!");
+      return;
+    }
+
+    if (content.length > 300) {
+      alert("Lời chúc không được vượt quá 300 ký tự.");
+      return;
+    }
+
+    if (!WISH_API_LINK) {
+      alert(
+        "Chưa cấu hình nơi lưu lời chúc. Hãy kiểm tra WISH_API_LINK trong src/app/configs/ui.js"
+      );
+      return;
+    }
+
+    const deadline = new Date(guestbookSection.time);
+
+    if (
+      guestbookSection.time &&
+      !Number.isNaN(deadline.getTime()) &&
+      Date.now() > deadline.getTime()
+    ) {
+      alert("Đã hết thời gian gửi lời chúc.");
+      return;
+    }
+
+    setWishSending(true);
+
+    try {
+      const response = await fetch(WISH_API_LINK, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          wish: content,
+          createdAt: new Date().toISOString(),
+        }),
+      });
+
+      if (!response.ok) {
+        const message = await response.text();
+        throw new Error(
+          `HTTP ${response.status}: ${message.slice(0, 150)}`
+        );
+      }
+
+      setWish("");
+      setLastPick("");
+      setWishSent(true);
+      setActive(true);
+    } catch (error) {
+      console.error("Lỗi gửi lời chúc:", error);
+      alert("Gửi lời chúc chưa thành công: " + error.message);
+    } finally {
+      setWishSending(false);
+    }
+  };
+
+  const renderIcon = (type) => {
+    if (type === "yes") return <Love className={cx("statusIcon")} />;
+    if (type === "no") return <Sad className={cx("statusIcon")} />;
+    if (type === "or") return <Angry className={cx("statusIcon")} />;
+
+    return null;
+  };
+
+  // Cấu hình chung cho hiệu ứng cuộn
+  const revealViewport = {
+    once: false,
+    amount: 0.15,
+  };
+
+  const revealTransition = {
+    duration: 0.65,
+    ease: [0.22, 0.61, 0.36, 1],
+  };
 
   return (
-    <div className={cx("wrapper")}>
-      <div className={cx("header")} ref={viewRef}>
-        <div className={cx("background")}>
-          <h2 className={cx("title")}>Sổ lưu bút</h2>
+    <div className={cx("wrapper")} data-rv-root>
+      {/* ẢNH VÀ TIÊU ĐỀ */}
+      <header className={cx("header")} ref={viewRef}>
+        <div className={cx("headerHeading")}>
+          <span className={cx("eyebrow")}>OUR WEDDING</span>
+          <h2 className={cx("headerTitle")}>Sổ lưu bút</h2>
+          <span className={cx("ornament")}>✦ ❧ ✦</span>
         </div>
-        <div className={cx("img-wrap")}>
+
+        <div className={cx("imageWrap")}>
           <div
-            className={cx("img")}
+            className={cx("headerImage")}
             style={{
               backgroundImage: `url(${guestbookSection.image})`,
               transform: isInViewBox
                 ? "translateX(0) rotate(0deg)"
-                : " translateX(-200px) rotate(-180deg)",
+                : "translateX(-80px) rotate(-5deg)",
               opacity: isInViewBox ? 1 : 0,
-              transition: "all 1s cubic-bezier(0.17, 0.55, 0.55, 1)",
+              transition:
+                "transform 850ms cubic-bezier(.22,.61,.36,1), opacity 850ms ease",
             }}
           />
-          <div className={cx("frame")} />
-        </div>
-      </div>
-      <div className={cx("container")}>
-        <p style={{ textAlign: "center", marginBottom: 12 }}>
-          Gửi lời chúc từ <b>{name}</b>
-        </p>
-        <div className={cx("radio-box")}>
-          <input
-            className={cx("radio")}
-            type="radio"
-            id="s1"
-            name="side"
-            onChange={() => setSide("groom")}
-          />
-          <label htmlFor="s1">Khách nhà trai</label>
-          <input
-            className={cx("radio")}
-            type="radio"
-            id="s2"
-            name="side"
-            onChange={() => setSide("bride")}
-          />
-          <label htmlFor="s2">Khách nhà gái</label>
-        </div>
 
-        {/* ===== Gợi ý lời chúc: nút nhỏ, bấm mới xổ ra ===== */}
-        <div style={{ position: "relative", margin: "14px 0 10px" }}>
+          <div className={cx("imageFrame")} />
+        </div>
+      </header>
+
+      <main className={cx("container")}>
+        {/* ================= RSVP ================= */}
+        <motion.section
+          className={cx("sectionCard", "rsvpCard")}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={revealViewport}
+          transition={revealTransition}
+        >
+          <div className={cx("cardTopOrnament")}>✦</div>
+
+          <span className={cx("sectionEyebrow")}>
+            WEDDING INVITATION
+          </span>
+
+          <p className={cx("invitationText")}>Trân trọng kính mời</p>
+
+          <h2 className={cx("guestName")}>{name}</h2>
+
+          <p className={cx("invitationDescription")}>
+            Rất mong bạn dành thời gian đến chung vui cùng chúng mình.
+          </p>
+
+          <div className={cx("ornamentDivider")}>
+            <span />
+            <i>❧</i>
+            <span />
+          </div>
+
+          <h3 className={cx("fieldTitle")}>BẠN LÀ KHÁCH MỜI</h3>
+
+          <div className={cx("sideOptions")}>
+            <label
+              className={cx("selectTile", {
+                selected: side === "groom",
+                locked: rsvpSaved,
+              })}
+            >
+              <input
+                type="radio"
+                name="guest-side"
+                value="groom"
+                checked={side === "groom"}
+                disabled={rsvpSaved}
+                onChange={() => setSide("groom")}
+              />
+
+              <span className={cx("radioMark")} />
+              <span>Khách nhà trai</span>
+            </label>
+
+            <label
+              className={cx("selectTile", {
+                selected: side === "bride",
+                locked: rsvpSaved,
+              })}
+            >
+              <input
+                type="radio"
+                name="guest-side"
+                value="bride"
+                checked={side === "bride"}
+                disabled={rsvpSaved}
+                onChange={() => setSide("bride")}
+              />
+
+              <span className={cx("radioMark")} />
+              <span>Khách nhà gái</span>
+            </label>
+          </div>
+
+          <h3 className={cx("fieldTitle", "attendanceHeading")}>
+            BẠN SẼ THAM DỰ CHỨ?
+          </h3>
+
+          <div className={cx("attendanceOptions")}>
+            <label
+              className={cx("attendanceTile", {
+                selected: willArrive === "yes",
+                locked: rsvpSaved,
+              })}
+            >
+              <input
+                type="radio"
+                name="attendance"
+                value="yes"
+                checked={willArrive === "yes"}
+                disabled={rsvpSaved}
+                onChange={() => setWillArrive("yes")}
+              />
+
+              <span className={cx("radioMark")} />
+              <span className={cx("attendanceText")}>
+                Sẽ đến dự tiệc
+              </span>
+              <span className={cx("attendanceSymbol")}>♥</span>
+            </label>
+
+            <label
+              className={cx("attendanceTile", {
+                selected: willArrive === "no",
+                locked: rsvpSaved,
+              })}
+            >
+              <input
+                type="radio"
+                name="attendance"
+                value="no"
+                checked={willArrive === "no"}
+                disabled={rsvpSaved}
+                onChange={() => setWillArrive("no")}
+              />
+
+              <span className={cx("radioMark")} />
+              <span className={cx("attendanceText")}>
+                Không thể đến dự
+              </span>
+              <span className={cx("attendanceSymbol")}>♡</span>
+            </label>
+
+            <label
+              className={cx("attendanceTile", {
+                selected: willArrive === "or",
+                locked: rsvpSaved,
+              })}
+            >
+              <input
+                type="radio"
+                name="attendance"
+                value="or"
+                checked={willArrive === "or"}
+                disabled={rsvpSaved}
+                onChange={() => setWillArrive("or")}
+              />
+
+              <span className={cx("radioMark")} />
+              <span className={cx("attendanceText")}>
+                Không biết
+              </span>
+              <span className={cx("attendanceSymbol")}>✧</span>
+            </label>
+          </div>
+
           <button
             type="button"
-            onClick={() => setOpenIdeas((v) => !v)}
-            aria-expanded={openIdeas}
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 8,
-              padding: "6px 16px",
-              fontSize: "1.2rem",
-              letterSpacing: ".18em",
-              textTransform: "uppercase",
-              color: "#8b6a2a",
-              background: "rgba(255,250,240,.85)",
-              border: `1px solid ${gold}`,
-              borderRadius: 20,
-              cursor: "pointer",
-              fontFamily: "inherit",
-            }}
+            className={cx("primaryButton", "confirmButton")}
+            disabled={rsvpSending || rsvpSaved}
+            onClick={handleConfirmAttendance}
           >
-            <span style={{ color: gold }}>✦</span> Wish ideas
-            <span
-              style={{
-                display: "inline-block",
-                fontSize: "1rem",
-                transition: "transform .3s",
-                transform: openIdeas ? "rotate(180deg)" : "none",
-              }}
-            >
-              ▾
-            </span>
+            {rsvpSending
+              ? "ĐANG GỬI XÁC NHẬN..."
+              : rsvpSaved
+                ? "ĐÃ XÁC NHẬN THAM DỰ"
+                : "XÁC NHẬN THAM DỰ"}
+
+            {renderIcon(willArrive)}
           </button>
 
-          <AnimatePresence>
-            {openIdeas && (
-              <>
-                <div
-                  onClick={() => setOpenIdeas(false)}
-                  style={{ position: "fixed", inset: 0, zIndex: 5 }}
-                />
-                <motion.div
-                  initial={{ opacity: 0, y: -8, scale: 0.97 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -8, scale: 0.97 }}
-                  transition={{ duration: 0.25, ease: [0.17, 0.55, 0.55, 1] }}
-                  style={{
-                    position: "absolute",
-                    zIndex: 6,
-                    top: "calc(100% + 12px)",
-                    left: 0,
-                    right: 0,
-                    padding: "10px 16px 6px",
-                    background: "linear-gradient(160deg,#fffaf0,#f6ead6)",
-                    border: `1px solid ${gold}`,
-                    outline: "1px solid rgba(217,185,108,.5)",
-                    outlineOffset: -5,
-                    borderRadius: 14,
-                    boxShadow: "0 16px 36px rgba(98,5,14,.2)",
-                    textAlign: "left",
-                  }}
+          {rsvpSaved && (
+            <p className={cx("successMessage")}>
+              Cảm ơn bạn đã phản hồi. Hẹn gặp bạn trong ngày vui!
+            </p>
+          )}
+        </motion.section>
+
+        {/* ================= LỜI CHÚC ================= */}
+        <motion.section
+          className={cx("sectionCard", "wishCard")}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={revealViewport}
+          transition={revealTransition}
+        >
+          <div className={cx("cardTopOrnament")}>✦</div>
+
+          <span className={cx("sectionEyebrow")}>
+            A MESSAGE FROM YOU
+          </span>
+
+          <h2 className={cx("sectionTitle")}>Gửi lời chúc</h2>
+
+          <p className={cx("sectionDescription")}>
+            Những lời chúc yêu thương sẽ là món quà ý nghĩa dành cho chúng mình.
+          </p>
+
+          <div className={cx("ornamentDivider")}>
+            <span />
+            <i>❧</i>
+            <span />
+          </div>
+
+          <div className={cx("wishEditor")}>
+            <div className={cx("ideasArea")}>
+              <button
+                type="button"
+                className={cx("ideasButton")}
+                onClick={() => setOpenIdeas((value) => !value)}
+                aria-expanded={openIdeas}
+              >
+                <span>✦</span>
+                Wish ideas
+                <span
+                  className={cx("ideasArrow", {
+                    open: openIdeas,
+                  })}
                 >
-                  <i
-                    style={{
-                      position: "absolute",
-                      top: -7,
-                      left: 46,
-                      width: 12,
-                      height: 12,
-                      background: "#fffaf0",
-                      borderLeft: `1px solid ${gold}`,
-                      borderTop: `1px solid ${gold}`,
-                      transform: "rotate(45deg)",
-                    }}
-                  />
-                  <div style={{ maxHeight: 260, overflowY: "auto" }}>
-                    {WISH_IDEAS.map((s, i, arr) => (
-                      <motion.button
-                        key={s}
-                        type="button"
-                        onClick={() => pick(s)}
-                        whileHover={{ x: 4 }}
-                        whileTap={{ scale: 0.98 }}
-                        style={{
-                          display: "flex",
-                          gap: 10,
-                          width: "100%",
-                          padding: "10px 4px",
-                          textAlign: "left",
-                          cursor: "pointer",
-                          background: "none",
-                          border: 0,
-                          borderBottom:
-                            i < arr.length - 1
-                              ? "1px dashed rgba(217,185,108,.6)"
-                              : 0,
-                          fontFamily: "'Cormorant Garamond', serif",
-                          fontStyle: "italic",
-                          fontSize: "1.55rem",
-                          lineHeight: 1.35,
-                          color: "#4a2218",
-                        }}
-                      >
-                        <span style={{ color: gold, fontStyle: "normal" }}>
-                          ✦
-                        </span>
-                        <span>{s}</span>
-                      </motion.button>
-                    ))}
-                  </div>
-                </motion.div>
-              </>
+                  ⌄
+                </span>
+              </button>
+
+              <AnimatePresence>
+                {openIdeas && (
+                  <>
+                    <div
+                      className={cx("ideasBackdrop")}
+                      onClick={() => setOpenIdeas(false)}
+                    />
+
+                    <motion.div
+                      className={cx("ideasPanel")}
+                      initial={{ opacity: 0, y: -8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      {WISH_IDEAS.map((sentence, index) => (
+                        <button
+                          type="button"
+                          key={`${index}-${sentence}`}
+                          className={cx("ideaItem")}
+                          onClick={() => pick(sentence)}
+                        >
+                          <span>✦</span>
+                          {sentence}
+                        </button>
+                      ))}
+                    </motion.div>
+                  </>
+                )}
+              </AnimatePresence>
+            </div>
+
+            <textarea
+              className={cx("wishTextarea")}
+              placeholder="Viết lời chúc của bạn tại đây..."
+              value={wish}
+              maxLength={300}
+              onChange={(event) => {
+                setWish(event.target.value);
+                setWishSent(false);
+              }}
+            />
+
+            <div className={cx("textareaFooter")}>
+              <span>Thank you!</span>
+
+              <span
+                className={cx("characterCount", {
+                  overLimit: wish.length >= 300,
+                })}
+              >
+                {wish.length}/300
+              </span>
+            </div>
+
+            <button
+              type="button"
+              className={cx("primaryButton", "wishButton")}
+              disabled={wishSending}
+              onClick={handleSendWish}
+            >
+              {wishSending
+                ? "ĐANG GỬI LỜI CHÚC..."
+                : "GỬI LỜI CHÚC"}
+
+              <span>♡</span>
+            </button>
+
+            {wishSent && (
+              <p className={cx("successMessage")}>
+                Cảm ơn bạn đã gửi lời chúc yêu thương!
+              </p>
             )}
-          </AnimatePresence>
-        </div>
+          </div>
+        </motion.section>
 
-        <textarea
-          className={cx("iwish")}
-          placeholder="Hoặc tự viết lời chúc của riêng bạn ở đây ..."
-          value={wish}
-          onChange={(e) => setWish(e.target.value)}
-        />
-        <p
-          style={{
-            textAlign: "right",
-            fontSize: "1.2rem",
-            opacity: 0.6,
-            color: wish.length > 300 ? "#b00020" : "inherit",
+        {/* ================= XEM LỜI CHÚC ================= */}
+        <motion.div
+          className={cx("viewWishesWrap")}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{
+            once: false,
+            amount: 0.1,
           }}
+          transition={revealTransition}
         >
-          {wish.length}/300
-        </p>
+          <button
+            type="button"
+            className={cx("viewWishesButton")}
+            onClick={() =>
+              router.push(`/wish?name=${encodeURIComponent(name)}`)
+            }
+          >
+            <span className={cx("bookIcon")}>❧</span>
+            <span>XEM LỜI CHÚC</span>
+            <span className={cx("bookIcon")}>❧</span>
+          </button>
+        </motion.div>
 
-        <div className={cx("radio-box")}>
-          <input
-            className={cx("radio")}
-            type="radio"
-            id="yes"
-            name="will_arrive"
-            onChange={(e) => handleChangeRadio("yes")}
-            value="Sẽ đến dự tiệc"
-          />
-          <label htmlFor="yes">Sẽ đến dự tiệc</label>
-          <input
-            className={cx("radio")}
-            type="radio"
-            id="no"
-            name="will_arrive"
-            value="Không thể đến dự"
-            onChange={(e) => handleChangeRadio("no")}
-          />
-          <label htmlFor="no">Không thể đến dự</label>
-          <input
-            className={cx("radio")}
-            type="radio"
-            name="will_arrive"
-            id="or"
-            value="Không biết"
-            onChange={(e) => handleChangeRadio("or")}
-          />
-          <label htmlFor="or">Không biết</label>
-        </div>
-        <p className={cx("help-text")}>
-          Nếu không thể gửi lời nhắn bằng trình duyệt trong{" "}
-          <strong>Messenger</strong>, hãy thử mở bằng trình duyệt bên ngoài (
-          <strong>Chrome, Safari,...</strong>){" "}
-        </p>
+        {/* ================= QUÀ MỪNG CƯỚI ================= */}
+        <motion.section
+          className={cx("giftCard")}
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{
+            once: false,
+            amount: 0.2,
+          }}
+          transition={revealTransition}
+        >
+          <div className={cx("giftIconWrap")}>
+            <FaGift className={cx("giftIcon")} />
+          </div>
 
-        <button
-          ref={ref}
-          className={cx("btn")}
-          disabled={sending}
-          style={{
-            transform: isInView ? "translateY(0)" : "translateY(80px)",
-            opacity: isInView ? 1 : 0,
-            transition: "all 1s cubic-bezier(0.17, 0.55, 0.55, 1) ",
-          }}
-          onClick={handleSendMessage}
-        >
-          {renderIcon(willArrive)}
-          {sending ? "Đang gửi..." : "Gửi lời nhắn"}
-          {renderIcon(willArrive)}
-        </button>
-        <button className={cx("btn")} onClick={() => setIsOpenGift(true)}>
-          Gửi quà mừng cưới
-        </button>
-        <button
-          className={cx("btn")}
-          style={{
-            transform: isInView ? "translateY(0)" : "translateY(80px)",
-            opacity: isInView ? 1 : 0,
-            transition: "all 1s cubic-bezier(0.17, 0.55, 0.55, 1) 0.3s",
-          }}
-          onClick={() => {
-            router.push(`/wish?name=${fName}`);
-          }}
-        >
-          Xem lời chúc
-        </button>
-      </div>
+          <span className={cx("sectionEyebrow")}>
+            A WEDDING GIFT
+          </span>
+
+          <h2 className={cx("giftTitle")}>Quà mừng cưới</h2>
+
+          <p className={cx("giftDescription")}>
+            Sự hiện diện và những lời chúc của bạn đã là món quà quý giá
+            đối với chúng mình.
+          </p>
+
+          <button
+            type="button"
+            className={cx("giftButton")}
+            onClick={() => setIsOpenGift(true)}
+          >
+            <FaGift />
+            <span>GỬI QUÀ MỪNG CƯỚI</span>
+          </button>
+        </motion.section>
+      </main>
+
       <Confetti active={active} config={configConfetti} />
 
-      {isOpenGift && <GiftModal onClose={() => setIsOpenGift(false)} />}
+      {isOpenGift && (
+        <GiftModal onClose={() => setIsOpenGift(false)} />
+      )}
     </div>
   );
 }

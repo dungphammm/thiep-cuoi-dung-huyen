@@ -17,13 +17,15 @@ import Timer from "@/app/component/timer";
 import Backdrop from "@/app/component/backdrop";
 import Doors from "@/app/component/doors";
 import Gallery from "@/app/component/gallery";
+import ScrollReveal from "@/app/component/scrollreveal/scrollreveal";
+import AutoScroll from "@/app/component/autoscroll/autoscroll";
 import { galleryRows } from "@/app/configs/ui";
 
 const cx = classNames.bind(styles);
 export default function Home() {
   const searchParams = useSearchParams();
   const name = searchParams.get("name") || "You";
-  const [stage, setStage] = useState("closed"); // closed -> card -> leaving -> done
+  const [stage, setStage] = useState("closed"); // closed -> card (cửa đang mở) -> done
   const { dispatch } = useContext(MultiContext);
 
   useEffect(() => {
@@ -34,23 +36,30 @@ export default function Home() {
 
   useEffect(() => {
     document.body.style.overflow = stage === "done" ? "" : "hidden";
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [stage]);
 
   const openDoors = () => {
     if (stage !== "closed") return;
     setStage("card");
     setTimeout(() => setStage("done"), 2300); // cửa mở xong thì vào thiệp luôn
-    dispatch({ type: "TURN_ON" }); // chạm là bật nhạc (trình duyệt cho phép vì có thao tác)
+    dispatch({ type: "TURN_ON" }); // chạm là bật nhạc
   };
 
   const opened = stage !== "closed";
   return (
-    <div className={cx("wrapper")}>
+    <div className={cx("wrapper")} data-rv-root>
       {stage !== "done" && <Doors stage={stage} onSeal={openDoors} />}
       <Backdrop />
       <Disk />
-      <Intro name={name} show={opened} />
+      <ScrollReveal active={stage === "done"} />
+      <AutoScroll active={stage === "done"} />
+      {/* Ảnh bìa có hiệu ứng riêng nên bỏ qua hiệu ứng cuộn */}
+      <div style={{ display: "contents" }} data-rv-skip>
+        <Intro name={name} show={opened} />
+      </div>
       {opened && (
         <>
           <Profile />
