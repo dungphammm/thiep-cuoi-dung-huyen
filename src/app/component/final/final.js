@@ -15,7 +15,7 @@ function Final() {
           {finalSection.images.map((src) => {
             return (
               <div className={cx("img-wrap")} key={src}>
-                <img loading="lazy" decoding="async" className={cx("img")} src={src} />
+                <img className={cx("img")} src={src} />
               </div>
             );
           })}

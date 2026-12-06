@@ -12,7 +12,7 @@ function Chacracter({ data = {} }) {
   return (
     <div className={cx("profile")} key={data.title} ref={ref}>
       <div className={cx("large-img-box")}>
-        <img loading="lazy" decoding="async" className={cx("large-img")} src={data.avatar} />
+        <img className={cx("large-img")} src={data.avatar} />
       </div>
       <div className={cx("pro-des")}>
         <h3
@@ -50,7 +50,7 @@ function Chacracter({ data = {} }) {
           {data.images.map((img, index) => {
             return (
               <div className={cx("small-img-box")} key={index}>
-                <img loading="lazy" decoding="async" className={cx("small-img")} key={index} src={img} />
+                <img className={cx("small-img")} key={index} src={img} />
               </div>
             );
           })}

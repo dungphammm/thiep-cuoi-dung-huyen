@@ -143,7 +143,7 @@ export default function GiftModal({ onClose }) {
                 <i className={cx("qrCorner", "c2")} />
                 <i className={cx("qrCorner", "c3")} />
                 <i className={cx("qrCorner", "c4")} />
-                <img loading="lazy" decoding="async"
+                <img
                   className={cx("qr")}
                   src={person.bank.qr}
                   alt={`Mã QR ${person.label}`}

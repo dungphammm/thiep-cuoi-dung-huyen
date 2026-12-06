@@ -28,7 +28,7 @@ function Album({ name }) {
     <div className={cx("wrapper")}>
       <div className={cx("header")}>
         <div className={cx("side-img-wrap")} ref={viewRef}>
-          <img loading="lazy" decoding="async"
+          <img
             src={albumSection.images[2]}
             className={cx("side-img")}
             style={{
@@ -47,7 +47,7 @@ function Album({ name }) {
             <span className={cx("text")}>Love</span>
           </div>
           <div className={cx("main-img-wrap")}>
-            <img loading="lazy" decoding="async"
+            <img
               className={cx("main-img")}
               src={albumSection.images[5]}
               style={{
@@ -77,7 +77,7 @@ function Album({ name }) {
           {albumSection.images.map((src) => {
             return (
               <div className={cx("monitor")} key={src}>
-                <img loading="lazy" decoding="async" className={cx("monitor-img")} src={src} />
+                <img className={cx("monitor-img")} src={src} />
               </div>
             );
           })}
@@ -122,7 +122,7 @@ function Album({ name }) {
           {albumSection.images.map((src) => {
             return (
               <div className={cx("selector")} key={src}>
-                <img loading="lazy" decoding="async" className={cx("selector-img")} src={src} />
+                <img className={cx("selector-img")} src={src} />
               </div>
             );
           })}

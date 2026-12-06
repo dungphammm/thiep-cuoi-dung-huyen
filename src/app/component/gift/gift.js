@@ -44,7 +44,7 @@ function Gift({ onClose, hasNav = true, initial = "bride" }) {
       </div>
 
       <div className={cx("content")}>
-        <img loading="lazy" decoding="async" className={cx("img")} src={giftSection.image} />
+        <img className={cx("img")} src={giftSection.image} />
 
         {hasNav && (
           <div className={cx("nav")}>
@@ -64,7 +64,7 @@ function Gift({ onClose, hasNav = true, initial = "bride" }) {
         )}
         {nav === "bride" ? (
           <div className={cx("bank")} ref={viewRef}>
-            <img loading="lazy" decoding="async"
+            <img
               src={giftSection.brideBank.qr}
               className={cx("qr-code")}
               style={{
@@ -92,7 +92,7 @@ function Gift({ onClose, hasNav = true, initial = "bride" }) {
           </div>
         ) : (
           <div className={cx("bank")} ref={viewRef}>
-            <img loading="lazy" decoding="async"
+            <img
               src={giftSection.groomBank.qr}
               className={cx("qr-code")}
               style={{

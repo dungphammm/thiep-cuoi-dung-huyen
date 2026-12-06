@@ -25,7 +25,7 @@ export default function Gallery({ rows = [], title }) {
               <motion.figure key={n} className={cx("ph")} initial={from} whileInView={to}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 1.1, ease: [0.17, 0.55, 0.55, 1], delay: ci * 0.2 }}>
-                <img loading="lazy" decoding="async" src={photo(n)} alt="" />
+                <img src={photo(n)} alt="" decoding="async" />
               </motion.figure>
             );
           })}

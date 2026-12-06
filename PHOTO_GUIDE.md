@@ -31,6 +31,6 @@ Thứ tự kể chuyện: vườn trắng (bìa, giới thiệu) → phim trư�
 Chưa có trong bộ này: qr-bride.jpg và qr-groom.jpg (mã QR ngân hàng của bạn).
 
 ## Cập nhật tối ưu tốc độ
-- Toàn bộ ảnh đã chuyển sang định dạng WebP (đuôi .webp), tổng chỉ khoảng 2,2MB (trước là 6,6MB), mỗi ảnh tối đa 280KB.
-- Sau khi chép thư mục mới vào public/images, hãy xóa các file p01.jpg ... p32.jpg, bride.jpg, groom.jpg, cover-phone.jpg, cover-desktop.jpg, thanks.jpg cũ. Chỉ giữ lại share.jpg, qr-bride.jpg, qr-groom.jpg và các ảnh cửa (door-*.jpg).
-- Muốn đổi ảnh sau này: chép ảnh .webp đè lên file cùng tên.
+- Ảnh vẫn là .jpg, cùng tên file như trước, nhưng đã nén lại: tổng khoảng 3,5MB (trước là 6,6MB), mỗi ảnh tối đa 360KB.
+- Chỉ cần chép đè 38 file trong public/images là xong. Không xóa file nào, không cần đổi đuôi ảnh.
+- Giữ nguyên qr-bride.jpg, qr-groom.jpg và các ảnh cửa door-*.jpg của bạn.

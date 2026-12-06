@@ -2,7 +2,7 @@ const WISH_API_LINK = "https://6b12f1bffcefbeb981f3a8a0.mockapi.io/Wishes"; // u
 
 // Ảnh nằm trong thư mục public/images : p01.jpg ... p22.jpg
 // Muốn đổi ảnh chỉ cần chép đè file cùng tên, không phải sửa code.
-const photo = (n) => `/images/p${String(n).padStart(2, "0")}.webp`;
+const photo = (n) => `/images/p${String(n).padStart(2, "0")}.jpg`;
 
 // common
 
@@ -93,8 +93,8 @@ const daysInMonth = [
 // invitation intro (first section)
 const introSection = {
   mainImage: photo(1),
-  coverPhone: "/images/cover-phone.webp",
-  coverDesktop: "/images/cover-desktop.webp",
+  coverPhone: "/images/cover-phone.jpg",
+  coverDesktop: "/images/cover-desktop.jpg",
   brideFirstLetter: "H", // Huyền
   groomFirstLetter: "D", // Dũng
 };
@@ -110,7 +110,7 @@ const profileSection = {
       name: "Ngọc Huyền",
       // TODO: sửa tên bố mẹ cô dâu
       parents: ["Ông Nguyễn Trung Doãn", "Bà Phạm Thị CHúc"],
-      avatar: "/images/bride.webp",
+      avatar: "/images/bride.jpg",
       images: [photo(2), photo(3)],
     },
     {
@@ -118,7 +118,7 @@ const profileSection = {
       name: "Anh Dũng",
       // TODO: sửa tên bố mẹ chú rể
       parents: ["Ông Phạm Mạnh Tính", "Bà Vũ Thị Liên"],
-      avatar: "/images/groom.webp",
+      avatar: "/images/groom.jpg",
       images: [photo(4), photo(5)],
     },
   ],
@@ -179,7 +179,7 @@ const finalSection = {
   // ===== ẢNH LỚN TRONG KHUNG "THANK YOU" CUỐI THIỆP =====
   // Chép ảnh bạn chọn vào public/images/ rồi ghi tên file vào "photo"
   cover: {
-    photo: "/images/thanks.webp",
+    photo: "/images/thanks.jpg",
     position: "center 50%", // dời ảnh: "center 20%" thấy phần trên, "center 80%" thấy phần dưới
     zoom: 1, // phóng to: 1 là nguyên khung, 1.3 là to hơn 30%
   },

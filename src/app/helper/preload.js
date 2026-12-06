@@ -9,7 +9,12 @@ export function preloadImages() {
   const queue = [...new Set([
     wide ? introSection.coverDesktop : introSection.coverPhone,
     ...profileSection.profiles.flatMap((p) => [p.avatar, ...p.images]),
-    ...galleryRows.slice(0, 2).flat().map(photo), // chỉ nạp trước phần đầu thiệp; ảnh phía dưới tự tải khi khách cuộn tới
+    ...galleryRows.flat().map(photo),
+    ...invitationSection.imgs,
+    ...albumSection.images,
+    guestbookSection.image,
+    ...finalSection.images,
+    finalSection.cover.photo,
   ])];
   let stopped = false;
   const next = () => {
@@ -19,6 +24,7 @@ export function preloadImages() {
     img.src = src;
     img.decode().catch(() => {}).finally(next);
   };
+  next();
   next();
   return () => { stopped = true; };
 }
