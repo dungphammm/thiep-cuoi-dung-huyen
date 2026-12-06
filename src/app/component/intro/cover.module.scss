@@ -237,17 +237,19 @@ $tan: #a8845a;
   .names {
     width: 100%;
     justify-content: center;
-    align-items: center;
-    gap: 0;
 
     h2 {
       width: 100%;
-      flex: 1;
-      text-align: center;
-      font-size: clamp(1.45rem, 6.2vw, 2.35rem);
+      font-size: clamp(1.15rem, 4.8vw, 1.8rem) !important;
       line-height: 1.2;
-      letter-spacing: -0.045em;
+      letter-spacing: -0.04em;
+      text-align: center;
     }
+  }
+
+  .names h2 em {
+    display: inline;
+    font-size: inherit;
   }
 
   .more {
@@ -257,8 +259,7 @@ $tan: #a8845a;
 
 @media (max-width: 360px) {
   .names h2 {
-    font-size: 1.35rem;
-    letter-spacing: -0.05em;
+    font-size: 1.1rem !important;
   }
 }
 
