@@ -1,31 +1,808 @@
-.frame{position:relative;width:min(96vw,940px);min-width:0;margin:26px auto;padding:30px 8px 28px;overflow:hidden;border-radius:28px;
-  background:linear-gradient(165deg,rgba(255,253,248,.82),rgba(251,242,231,.66) 55%,rgba(255,250,243,.82));
-  box-shadow:0 22px 48px -26px rgba(96,62,32,.5),inset 0 0 40px rgba(214,178,112,.14)}
-.line{position:absolute;pointer-events:none;background:linear-gradient(90deg,#a9803a,#f1dc9f,#b8924a);transition:transform 1.4s cubic-bezier(.65,0,.25,1) .1s}
-.top,.bottom{left:24px;right:24px;height:1.5px;transform:scaleX(0)}
-.top{top:9px}.bottom{bottom:9px}
-.left,.right{top:24px;bottom:24px;width:1.5px;transform:scaleY(0);background:linear-gradient(#a9803a,#f1dc9f,#b8924a)}
-.left{left:9px}.right{right:9px}
-.on .line{transform:none}
-.corner{position:absolute;width:clamp(54px,15vw,96px);fill:none;stroke:#b68d45;stroke-width:1.3;stroke-linecap:round;pointer-events:none;z-index:2;
-  path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2s ease .3s}
-  circle{fill:#c9a24d;stroke:none;opacity:0;transition:opacity .6s 1.8s}}
-.on .corner path{stroke-dashoffset:0}
-.on .corner circle{opacity:1}
-.tl{top:3px;left:3px}
-.tr{top:3px;right:3px;transform:scaleX(-1)}
-.bl{bottom:3px;left:3px;transform:scaleY(-1)}
-.br{bottom:3px;right:3px;transform:scale(-1)}
-.head{text-align:center;padding:0 30px 6px;color:#8b2f3c}
-.crest{display:block;width:min(56%,220px);margin:0 auto;fill:none;stroke:#b68d45;stroke-width:1.2;stroke-linecap:round;
-  path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s ease .2s}}
-.on .crest path{stroke-dashoffset:0}
-.eyebrow{display:block;margin-top:6px;font-family:"Playfair Display",serif;font-size:1.05rem;letter-spacing:.42em;text-transform:uppercase;color:#a8845a;opacity:0;transition:opacity 1s .3s}
-.on .eyebrow{opacity:1}
-.title{display:block;font-family:"Great Vibes",cursive;font-size:clamp(3.6rem,10vw,5.6rem);line-height:1.35}
-.word{display:inline-block;margin:0 .14em;opacity:0}
-.on .word{animation:fly 1.3s cubic-bezier(.2,.9,.25,1.25) both}
-@keyframes fly{from{opacity:0;transform:translate3d(-30px,40px,0) rotate(-14deg) scale(.7)}to{opacity:1;transform:none}}
-.body{width:100%;min-width:0;display:flex;flex-direction:column;align-items:center}
-.seal{margin-top:14px;text-align:center;font-size:1.6rem;letter-spacing:.5em;color:#b68d45}
-@media (prefers-reduced-motion:reduce){.line{transform:none;transition:none}.corner path,.crest path{stroke-dashoffset:0;transition:none}.word,.eyebrow{opacity:1;animation:none!important}}
+// =====================================================================
+//  5 KIỂU KHUNG: frame | open | band | arch | stamp   (xem sectionframe.js)
+//  Mọi chữ dùng Playfair Display / Bodoni Moda (có tiếng Việt), số dùng lining-nums.
+// =====================================================================
+$gold: #b68d45;
+$wine: #8b2f3c;
+$tan: #a8845a;
+$ink: #2b1d16;
+$serif: "Playfair Display", "Cormorant Garamond", "Times New Roman", serif;
+$disp: "Bodoni Moda", "Playfair Display", "Times New Roman", serif;
+$ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+$spring: cubic-bezier(0.2, 0.9, 0.25, 1.2);
+
+.sec {
+  position: relative;
+  width: min(96vw, 940px);
+  min-width: 0;
+  margin: 26px auto;
+}
+
+.head,
+.body,
+.end {
+  position: relative;
+  z-index: 1;
+}
+
+.body {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.head {
+  text-align: center;
+  padding: 0 30px 6px;
+  color: $wine;
+}
+
+// ---------------------------------------------------------------------
+//  KIỂU 1: FRAME — khung vàng cổ điển
+// ---------------------------------------------------------------------
+.frame {
+  padding: 30px 8px 28px;
+  overflow: hidden;
+  border-radius: 28px;
+  background: linear-gradient(
+    165deg,
+    rgba(255, 253, 248, 0.82),
+    rgba(251, 242, 231, 0.66) 55%,
+    rgba(255, 250, 243, 0.82)
+  );
+  box-shadow: 0 22px 48px -26px rgba(96, 62, 32, 0.5),
+    inset 0 0 40px rgba(214, 178, 112, 0.14);
+}
+
+.line {
+  position: absolute;
+  pointer-events: none;
+  background: linear-gradient(90deg, #a9803a, #f1dc9f, #b8924a);
+  transition: transform 1.4s cubic-bezier(0.65, 0, 0.25, 1) 0.1s;
+}
+
+.top,
+.bottom {
+  left: 24px;
+  right: 24px;
+  height: 1.5px;
+  transform: scaleX(0);
+}
+
+.top {
+  top: 9px;
+}
+
+.bottom {
+  bottom: 9px;
+}
+
+.left,
+.right {
+  top: 24px;
+  bottom: 24px;
+  width: 1.5px;
+  transform: scaleY(0);
+  background: linear-gradient(#a9803a, #f1dc9f, #b8924a);
+}
+
+.left {
+  left: 9px;
+}
+
+.right {
+  right: 9px;
+}
+
+.on .line {
+  transform: none;
+}
+
+.corner {
+  position: absolute;
+  width: clamp(54px, 15vw, 96px);
+  fill: none;
+  stroke: #b68d45;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  pointer-events: none;
+  z-index: 2;
+
+  path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 2s ease 0.3s;
+  }
+
+  circle {
+    fill: #c9a24d;
+    stroke: none;
+    opacity: 0;
+    transition: opacity 0.6s 1.8s;
+  }
+}
+
+.on .corner path {
+  stroke-dashoffset: 0;
+}
+
+.on .corner circle {
+  opacity: 1;
+}
+
+.tl {
+  top: 3px;
+  left: 3px;
+}
+
+.tr {
+  top: 3px;
+  right: 3px;
+  transform: scaleX(-1);
+}
+
+.bl {
+  bottom: 3px;
+  left: 3px;
+  transform: scaleY(-1);
+}
+
+.br {
+  bottom: 3px;
+  right: 3px;
+  transform: scale(-1);
+}
+
+.crest {
+  display: block;
+  width: min(56%, 220px);
+  margin: 0 auto;
+  fill: none;
+  stroke: #b68d45;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+
+  path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 2.2s ease 0.2s;
+  }
+}
+
+.on .crest path {
+  stroke-dashoffset: 0;
+}
+
+.title {
+  display: block;
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(3.6rem, 10vw, 5.6rem);
+  line-height: 1.35;
+}
+
+.word {
+  display: inline-block;
+  margin: 0 0.14em;
+  opacity: 0;
+}
+
+.on .word {
+  animation: fly 1.3s cubic-bezier(0.2, 0.9, 0.25, 1.25) both;
+}
+
+.seal {
+  position: relative;
+  margin-top: 14px;
+  text-align: center;
+  font-size: 1.6rem;
+  letter-spacing: 0.5em;
+  color: #b68d45;
+}
+
+// Tiêu đề nhỏ (eyebrow) dùng chung
+.eyebrow {
+  display: block;
+  margin-top: 6px;
+  font-family: $serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: $tan;
+  opacity: 0;
+  transition: opacity 1s 0.3s;
+}
+
+.on .eyebrow {
+  opacity: 1;
+}
+
+// ---------------------------------------------------------------------
+//  Phần chung của 4 kiểu còn lại (open, band, arch, stamp)
+// ---------------------------------------------------------------------
+.open,
+.band,
+.arch,
+.stamp {
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 10px;
+    font-size: clamp(1.2rem, 3.2vw, 1.55rem);
+    font-weight: 500;
+
+    em {
+      display: block;
+      width: clamp(28px, 9vw, 70px);
+      height: 1px;
+      background: $gold;
+      transform: scaleX(0);
+      transition: transform 1s ease 0.6s;
+
+      &:first-child {
+        transform-origin: 100% 50%;
+      }
+
+      &:last-child {
+        transform-origin: 0 50%;
+      }
+    }
+  }
+
+  .head {
+    padding: 0 16px 14px;
+  }
+}
+
+.on .eyebrow em {
+  transform: scaleX(1);
+}
+
+// Sợi chỉ vàng treo từ trên xuống, nối các mục với nhau
+.thread {
+  display: block;
+  position: relative;
+  width: 1px;
+  height: 0;
+  margin: 0 auto 12px;
+  background: linear-gradient($gold, rgba(182, 141, 69, 0.25));
+  transition: height 1.2s ease 0.1s;
+
+  b {
+    position: absolute;
+    left: 50%;
+    bottom: -4px;
+    width: 9px;
+    height: 9px;
+    background: $gold;
+    transform: translateX(-50%) rotate(45deg) scale(0);
+    transition: transform 0.6s ease 1s;
+  }
+}
+
+.on .thread {
+  height: clamp(46px, 8vh, 74px);
+
+  b {
+    transform: translateX(-50%) rotate(45deg) scale(1);
+  }
+}
+
+// Số thứ tự lớn kiểu tạp chí, chữ vàng ánh kim
+.no {
+  display: block;
+  font-family: $disp;
+  font-style: italic;
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
+  font-size: clamp(5.6rem, 18vw, 9rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  padding-right: 0.06em;
+  background: linear-gradient(160deg, #b8924a, #f1dc9f 46%, #a9803a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 1s ease 0.25s, transform 1s $ease 0.25s;
+}
+
+.on .no {
+  opacity: 1;
+  transform: none;
+}
+
+// Lớp trang trí nằm phía sau nội dung
+.deco {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+// Chữ khổng lồ chỉ có đường viền, mờ phía sau
+.mark {
+  position: absolute;
+  left: 50%;
+  top: 3%;
+  white-space: nowrap;
+  font-family: $disp;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(9rem, 38vw, 30rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: rgba(182, 141, 69, 0.05);
+  -webkit-text-stroke: 1.2px rgba(182, 141, 69, 0.3);
+  user-select: none;
+  opacity: 0;
+  transform: translate(-50%, 46px);
+  transition: opacity 1.6s ease 0.2s, transform 2.4s $ease 0.2s;
+}
+
+.on .mark {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+// Cành hoa mọc từ mép màn hình
+.sprig {
+  position: absolute;
+  width: clamp(120px, 27vw, 250px);
+  aspect-ratio: 1;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    transform: scale(0);
+    transform-origin: 8% 97%;
+  }
+}
+
+.on .sprig svg {
+  animation: grow 1.8s $spring 0.5s forwards,
+    sway 8s ease-in-out 2.6s infinite alternate;
+}
+
+.sA {
+  left: -4vw;
+  top: 6%;
+}
+
+.sB {
+  right: -4vw;
+  bottom: 3%;
+  width: clamp(96px, 22vw, 200px);
+  transform: scale(-1, -1);
+}
+
+.flip .sA {
+  left: auto;
+  right: -4vw;
+  transform: scaleX(-1);
+}
+
+.flip .sB {
+  right: auto;
+  left: -4vw;
+  transform: scaleY(-1);
+}
+
+// Ngôi sao lấp lánh
+.spark {
+  position: absolute;
+  width: var(--s, 16px);
+  height: var(--s, 16px);
+  fill: $gold;
+  opacity: 0;
+}
+
+.on .spark {
+  animation: twinkle 3.4s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+// Tia nắng
+.rays {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: clamp(240px, 56vw, 420px);
+  stroke: rgba(182, 141, 69, 0.38);
+  stroke-width: 0.45;
+  opacity: 0;
+  transition: opacity 2s ease 0.4s;
+}
+
+.on .rays {
+  opacity: 1;
+}
+
+// Vạch kết thúc mục: hai đường vàng và một hình thoi
+.end {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 26px;
+
+  i {
+    display: block;
+    width: clamp(40px, 14vw, 110px);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, $gold);
+    transform: scaleX(0);
+    transition: transform 1.2s ease 0.4s;
+
+    &:last-child {
+      background: linear-gradient(270deg, transparent, $gold);
+    }
+  }
+
+  b {
+    width: 8px;
+    height: 8px;
+    background: $gold;
+    transform: rotate(45deg) scale(0);
+    transition: transform 0.6s ease 1s;
+  }
+}
+
+.on .end {
+  i {
+    transform: scaleX(1);
+  }
+
+  b {
+    transform: rotate(45deg) scale(1);
+  }
+}
+
+// ---------------------------------------------------------------------
+//  KIỂU 2: OPEN — không khung, tràn màn hình
+// ---------------------------------------------------------------------
+.open {
+  width: 100%;
+  margin: 30px 0 18px;
+  padding: 10px 0 16px;
+
+  .head,
+  .body {
+    width: min(96vw, 940px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  // Hai vệt màu mờ làm nền, như màu nước loang
+  .deco::before,
+  .deco::after {
+    content: "";
+    position: absolute;
+    width: min(70vw, 640px);
+    height: min(70vw, 640px);
+    border-radius: 50%;
+  }
+
+  .deco::before {
+    left: -16%;
+    top: 4%;
+    background: radial-gradient(circle, rgba(236, 170, 176, 0.3), transparent 66%);
+  }
+
+  .deco::after {
+    right: -18%;
+    bottom: 2%;
+    background: radial-gradient(circle, rgba(160, 186, 140, 0.3), transparent 66%);
+  }
+
+  &.flip .deco::before {
+    left: auto;
+    right: -16%;
+  }
+
+  &.flip .deco::after {
+    right: auto;
+    left: -18%;
+  }
+}
+
+// ---------------------------------------------------------------------
+//  KIỂU 3: BAND — dải màu tràn mép, viền lượn sóng
+// ---------------------------------------------------------------------
+.band {
+  --band: #e2e9d5;
+  --wave: clamp(24px, 4.6vw, 50px);
+  width: 100%;
+  margin: calc(var(--wave) + 34px) 0;
+  padding: 30px 0 26px;
+  background: var(--band);
+
+  .head,
+  .body {
+    width: min(96vw, 940px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.sage {
+  --band: #e2e9d5;
+
+  .deco {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='%236f8460' fill-opacity='.15'%3E%3Cpath d='M10 44C14 33 27 32 34 40C27 49 14 51 10 44Z'/%3E%3Cpath d='M56 14C60 3 73 2 80 10C73 19 60 21 56 14Z'/%3E%3Cpath d='M60 70C63 62 72 61 77 66C72 73 63 74 60 70Z'/%3E%3C/g%3E%3C/svg%3E"),
+      radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.55), transparent 62%);
+  }
+}
+
+.blush {
+  --band: #f5dcd5;
+
+  .deco {
+    background-image: radial-gradient(rgba(182, 141, 69, 0.3) 1.2px, transparent 1.7px),
+      radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.6), transparent 34%),
+      radial-gradient(circle at 90% 85%, rgba(232, 150, 160, 0.3), transparent 38%);
+    background-size: 24px 24px, auto, auto;
+  }
+}
+
+.champagne {
+  --band: #f0e0c3;
+
+  .deco {
+    background-image: radial-gradient(ellipse at 50% 0%, rgba(255, 250, 235, 0.85), transparent 60%);
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(182, 141, 69, 0.7), transparent);
+    }
+
+    &::before {
+      top: 14px;
+    }
+
+    &::after {
+      bottom: 14px;
+    }
+  }
+}
+
+.wave {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: var(--wave);
+  display: block;
+  fill: var(--band);
+  pointer-events: none;
+}
+
+.t {
+  top: calc(-1 * var(--wave) + 1px);
+}
+
+.b {
+  bottom: calc(-1 * var(--wave) + 1px);
+  transform: scaleY(-1);
+}
+
+// ---------------------------------------------------------------------
+//  KIỂU 4: ARCH — khung vòm cửa sổ
+// ---------------------------------------------------------------------
+.arch {
+  width: min(94vw, 860px);
+  margin: 44px auto;
+  padding: clamp(66px, 13vw, 108px) clamp(4px, 2vw, 16px) 30px;
+  overflow: hidden;
+  border: 2px solid rgba(182, 141, 69, 0.85);
+  border-radius: 50% 50% 28px 28px / 150px 150px 28px 28px;
+  background: linear-gradient(180deg, rgba(255, 252, 246, 0.93), rgba(250, 238, 226, 0.84));
+  box-shadow: 0 0 0 9px rgba(255, 250, 242, 0.55),
+    0 0 0 10px rgba(182, 141, 69, 0.55), 0 34px 60px -34px rgba(70, 40, 20, 0.55);
+
+  .deco {
+    border-radius: inherit;
+  }
+
+  .thread {
+    display: none;
+  }
+
+  .no {
+    font-size: clamp(4.4rem, 13vw, 6.6rem);
+  }
+}
+
+// ---------------------------------------------------------------------
+//  KIỂU 5: STAMP — bưu thiếp răng cưa như con tem
+// ---------------------------------------------------------------------
+.stamp {
+  width: min(94vw, 880px);
+  margin: 48px auto;
+  padding: 38px 14px 32px;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(160deg, #fffbf3, #f9efe0);
+    -webkit-mask: linear-gradient(#000 0 0) 50% / calc(100% - 14px) calc(100% - 14px) no-repeat,
+      radial-gradient(circle at 7px 7px, #0000 4.5px, #000 5px) -7px -7px / 14px 14px;
+    mask: linear-gradient(#000 0 0) 50% / calc(100% - 14px) calc(100% - 14px) no-repeat,
+      radial-gradient(circle at 7px 7px, #0000 4.5px, #000 5px) -7px -7px / 14px 14px;
+  }
+
+  // Bóng đổ nằm riêng để không bị lớp răng cưa cắt mất
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    z-index: -2;
+    box-shadow: 0 26px 44px -16px rgba(70, 40, 20, 0.5);
+  }
+
+  .thread {
+    display: none;
+  }
+
+  .no {
+    font-size: clamp(4.4rem, 13vw, 6.6rem);
+  }
+}
+
+.dash {
+  position: absolute;
+  inset: 18px;
+  border: 1.5px dashed rgba(182, 141, 69, 0.7);
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.postmark {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  z-index: 1;
+  width: clamp(66px, 15vw, 108px);
+  transform: rotate(-14deg);
+  opacity: 0.5;
+  fill: none;
+  stroke: $wine;
+  stroke-width: 1.4;
+  pointer-events: none;
+
+  text {
+    fill: $wine;
+    stroke: none;
+    font-family: $serif;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    font-variant-numeric: lining-nums;
+  }
+}
+
+// ---------------------------------------------------------------------
+//  Chuyển động
+// ---------------------------------------------------------------------
+@keyframes fly {
+  from {
+    opacity: 0;
+    transform: translate3d(-30px, 40px, 0) rotate(-14deg) scale(0.7);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scale(0) rotate(-14deg);
+  }
+
+  to {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: scale(1) rotate(-1.6deg);
+  }
+
+  to {
+    transform: scale(1) rotate(2deg);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(0);
+  }
+
+  50% {
+    opacity: 0.95;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line {
+    transform: none;
+    transition: none;
+  }
+
+  .corner path,
+  .crest path {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+
+  .word,
+  .eyebrow,
+  .no,
+  .mark,
+  .rays {
+    opacity: 1;
+    animation: none !important;
+    transition: none;
+  }
+
+  .no {
+    transform: none;
+  }
+
+  .mark {
+    transform: translate(-50%, 0);
+  }
+
+  .eyebrow em,
+  .end i {
+    transform: none;
+    transition: none;
+  }
+
+  .thread {
+    height: 56px;
+    transition: none;
+
+    b {
+      transform: translateX(-50%) rotate(45deg);
+      transition: none;
+    }
+  }
+
+  .end b {
+    transform: rotate(45deg);
+    transition: none;
+  }
+
+  .sprig svg {
+    transform: none;
+    animation: none !important;
+  }
+
+  .spark {
+    display: none;
+  }
+}

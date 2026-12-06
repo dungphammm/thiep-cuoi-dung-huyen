@@ -8,7 +8,7 @@ const cx = classNames.bind(styles);
 
 // =====================================================================
 //  MÀN MỞ THIỆP "LOVE POST"
-//  Nền: public/images/door-clean.jpg (điện thoại), door-desktop-clean.jpg (máy tính)
+//  Nền: public/images/door-notext.jpg (điện thoại), door-desktop-notext.jpg (máy tính)
 //  = ảnh mẫu đã bỏ lá thư, để lá thư thật bên dưới kéo ra được.
 //  Tên khách lấy từ link ?name=... (không có thì hiện "Quý khách")
 // =====================================================================
@@ -38,7 +38,7 @@ export default function Doors({ stage, onSeal }) {
   const q = useSearchParams().get("name");
   const guest = q && q !== "You" ? q : "Quý khách";
   // Tên dài thì chữ nhỏ lại cho vừa mảng tường
-  const fit = Math.min(1, Math.max(0.55, 13 / guest.length));
+  const fit = Math.min(1, Math.max(0.45, 13 / guest.length));
 
   const setP = (p) => { st.current.p = p; root.current?.style.setProperty("--p", String(p)); };
   const stopDrag = () => { st.current.drag = false; root.current?.classList.remove(cx("dragging")); };
@@ -74,8 +74,8 @@ export default function Doors({ stage, onSeal }) {
       <div className={cx("scene")} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={cancel}>
         <div className={cx("stage")}>
           <picture>
-            <source media="(min-aspect-ratio: 1/1)" srcSet="/images/door-desktop-clean.jpg" />
-            <img className={cx("bg")} src="/images/door-clean.jpg" alt="" draggable="false" fetchPriority="high" />
+            <source media="(min-aspect-ratio: 1/1)" srcSet="/images/door-desktop-notext.jpg" />
+            <img className={cx("bg")} src="/images/door-notext.jpg" alt="" draggable="false" fetchPriority="high" />
           </picture>
 
           <div className={cx("boxTitle")}>{BOX_TITLE}</div>
@@ -83,6 +83,11 @@ export default function Doors({ stage, onSeal }) {
           <div className={cx("clip")}>
             <div ref={letter} className={cx("letter")} data-open>
               <div className={cx("paper")}>
+                  <span className={cx("seal")}>
+                  {initial(couple.groom)}
+                  <small>♥</small>
+                  {initial(couple.bride)}
+                </span>
                 <div className={cx("head")}>
                   <p className={cx("kicker")}>Thiệp Cưới</p>
                   <Flourish />
@@ -99,15 +104,8 @@ export default function Doors({ stage, onSeal }) {
                 {/* Phần này ló ra khỏi hộp thư lúc chờ */}
                 <div className={cx("couple")}>
                   <span className={cx("groom")}>{couple.groom}</span>
-                  <span className={cx("bride")}>
-                    <b>&amp;</b>
-                    <em>{couple.bride}</em>
-                  </span>
-                  <span className={cx("seal")}>
-                    {initial(couple.groom)}
-                    <small>♥</small>
-                    {initial(couple.bride)}
-                  </span>
+                  <span className={cx("and")}>&amp;</span>
+                  <span className={cx("bride")}>{couple.bride}</span>
                 </div>
               </div>
             </div>

@@ -1,0 +1,340 @@
+.overlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow-y: auto;
+  background: rgba(38, 20, 17, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(92vw, 410px);
+  max-height: 94vh;
+  color: #49382f;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(223, 207, 181, 0.35), transparent 60%),
+    linear-gradient(160deg, #fffdf9, #f6eee2);
+  border: 1px solid #dfcfb5;
+  border-radius: 4px;
+  outline: 1px solid rgba(182, 155, 115, 0.35);
+  outline-offset: -8px;
+  box-shadow: 0 30px 70px rgba(20, 8, 6, 0.45);
+}
+
+.scroll {
+  min-height: 0;
+  padding: 54px 30px 52px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.close {
+  position: absolute;
+  z-index: 4;
+  top: -14px;
+  right: -14px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: #79434a;
+  cursor: pointer;
+  background: #fffdf9;
+  border: 1px solid #b69b73;
+  border-radius: 50%;
+  box-shadow: 0 6px 14px rgba(20, 8, 6, 0.3);
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    transform 0.3s ease;
+}
+
+.close:hover {
+  color: #fffdf9;
+  background: #79434a;
+  transform: rotate(90deg);
+}
+
+.close svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.step {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.spark {
+  color: #b69b73;
+  font-size: 20px;
+}
+
+.title {
+  margin: 4px 0 0;
+  color: #79434a;
+  font-family: "Great Vibes", "Cormorant Garamond", Georgia, cursive;
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.titleName {
+  margin-top: 2px;
+  font-size: 46px;
+}
+
+.ask {
+  margin: 0 0 20px;
+  color: #88766a;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 21px;
+  font-style: italic;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+
+.choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 22px 8px 18px;
+  color: #49382f;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid #dfcfb5;
+  border-radius: 4px;
+  font-family: inherit;
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease,
+    border-color 0.28s ease,
+    background 0.28s ease;
+}
+
+.choice:hover,
+.choice:focus-visible {
+  background: #fffaf2;
+  border-color: #b69b73;
+  box-shadow: 0 12px 26px rgba(73, 56, 47, 0.12);
+  outline: none;
+  transform: translateY(-4px);
+}
+
+.monogram {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  margin-bottom: 8px;
+  color: #79434a;
+  background: radial-gradient(circle at 35% 30%, #fffdf9, #f1e6d3);
+  border: 1px solid #b69b73;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 5px rgba(223, 207, 181, 0.35),
+    0 6px 14px rgba(73, 56, 47, 0.1);
+  transition:
+    color 0.28s ease,
+    background 0.28s ease;
+}
+
+.monogram b {
+  font-family: "Great Vibes", "Cormorant Garamond", Georgia, cursive;
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.choice:hover .monogram {
+  color: #fffdf9;
+  background: radial-gradient(circle at 35% 30%, #a8606a, #6a343c);
+}
+
+.choiceLabel {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.choiceName {
+  color: #88766a;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 18px;
+  font-style: italic;
+}
+
+.back {
+  align-self: flex-start;
+  padding: 4px 2px;
+  color: #88766a;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  transition: color 0.2s ease;
+}
+
+.back:hover {
+  color: #79434a;
+}
+
+.eyebrow {
+  margin-top: 4px;
+  color: #b69b73;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+}
+
+.qrFrame {
+  position: relative;
+  width: min(100%, 236px);
+  margin: 16px auto 20px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #dfcfb5;
+  box-shadow:
+    0 14px 30px rgba(73, 56, 47, 0.1),
+    0 0 0 6px rgba(223, 207, 181, 0.22);
+}
+
+.qr {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.qrCorner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 0 solid #b69b73;
+}
+
+.c1 {
+  top: -6px;
+  left: -6px;
+  border-width: 2px 0 0 2px;
+}
+
+.c2 {
+  top: -6px;
+  right: -6px;
+  border-width: 2px 2px 0 0;
+}
+
+.c3 {
+  bottom: -6px;
+  left: -6px;
+  border-width: 0 0 2px 2px;
+}
+
+.c4 {
+  right: -6px;
+  bottom: -6px;
+  border-width: 0 2px 2px 0;
+}
+
+.holder {
+  margin: 0;
+  color: #49382f;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.bank {
+  max-width: 300px;
+  margin: 6px 0 16px;
+  color: #88766a;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.numberBand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 12px;
+  background: rgba(255, 255, 255, 0.6);
+  border-top: 1px dashed rgba(182, 155, 115, 0.7);
+  border-bottom: 1px dashed rgba(182, 155, 115, 0.7);
+}
+
+.number {
+  color: #79434a;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 30px;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  overflow-wrap: anywhere;
+}
+
+.copy {
+  min-width: 160px;
+  min-height: 42px;
+  padding: 10px 22px;
+  color: #fffdf9;
+  cursor: pointer;
+  background: linear-gradient(115deg, #805057, #63373e);
+  border: 1px solid #9b7470;
+  border-radius: 40px;
+  box-shadow: 0 6px 14px rgba(99, 55, 62, 0.18);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  transition:
+    transform 0.2s ease,
+    background 0.3s ease;
+}
+
+.copy:hover {
+  transform: translateY(-2px);
+}
+
+.copy.done {
+  background: linear-gradient(115deg, #7f9272, #647a59);
+  border-color: #8da07b;
+}
+
+.confetti {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  pointer-events: none;
+}

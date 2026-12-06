@@ -125,8 +125,8 @@
   width: calc(var(--u) * var(--lw));
   height: calc(var(--u) * var(--lw) * 1.56);
   font-size: calc(var(--u) * var(--lw) / 20);
-  // lúc chờ chỉ ló ra 9.4em dưới cùng (tên cô dâu chú rể)
-  transform: translateY(calc((9.4em - 31.2em) * (1 - var(--p))));
+  // lúc chờ chỉ ló ra 10.4em dưới cùng (tên cô dâu chú rể)
+  transform: translateY(calc((10.4em - 31.2em) * (1 - var(--p))));
   transition: transform 0.75s cubic-bezier(0.22, 0.75, 0.3, 1);
 }
 .dragging .letter { transition: none; }
@@ -224,52 +224,43 @@
   }
 }
 
-// Tên cô dâu chú rể viết tay
+// Tên cô dâu chú rể: 3 dòng riêng, mỗi dòng một ô cao cố định nên không thể đè nhau
 .couple {
-  position: relative;
   display: flex;
   flex: none;
   flex-direction: column;
+  align-items: center;
   justify-content: flex-end;
-  height: 9.4em;
-  padding-bottom: 1.15em;
+  height: 10.4em;
+  padding-bottom: 1.1em;
   font-family: "Great Vibes", StyleScript, cursive;
-  line-height: 1.15;
   white-space: nowrap;
   color: #6d2230;
 }
-.groom {
-  align-self: flex-start;
-  padding-left: 0.15em;
-  font-size: 3.15em;
-}
+.groom,
 .bride {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.6em;
-
-  b {
-    font-weight: 400;
-    font-size: 2.7em;
-    color: #b08a3e;
-  }
-  em {
-    font-style: normal;
-    font-size: 3.15em;
-    padding-right: 0.1em;
-  }
+  display: block;
+  font-size: 2.7em;
+  line-height: 1.45; // 3.9em mỗi dòng, đủ chỗ cho dấu tiếng Việt và nét kéo xuống
+}
+.and {
+  display: block;
+  height: 1.2em;
+  font-size: 1.3em;
+  line-height: 1.2em;
+  color: #b08a3e;
 }
 // Con dấu sáp đỏ
 .seal {
   position: absolute;
-  top: 1.7em;
-  right: 0;
+  top: 4.9em;
+  right: 1.2em;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 3.5em;
-  height: 3.5em;
+  width: 3em;
+  height: 3em;
   border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%;
   background: radial-gradient(circle at 34% 30%, #b8505a, #86222f 52%, #5c121d);
   box-shadow: 0 0.18em 0.4em rgba(60, 10, 15, 0.45), inset 0 0 0 0.28em rgba(255, 190, 170, 0.14);
@@ -405,4 +396,3 @@
   .paper, .light, .guest span, .guest i, .hint i { animation: none; }
   .leaves { display: none; }
 }
-  

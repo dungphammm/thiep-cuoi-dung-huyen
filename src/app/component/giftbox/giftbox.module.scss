@@ -1,0 +1,227 @@
+.giftCard {
+  --gold: #b69b73;
+  --gold-light: #dfcfb5;
+  --wine: #79434a;
+  --muted: #88766a;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 46px 22px 50px;
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 8%, rgba(223, 207, 181, 0.32), transparent 58%),
+    linear-gradient(160deg, #fffdf9, #f6eee2);
+  border: 1px solid var(--gold-light);
+  outline: 1px solid rgba(182, 155, 115, 0.25);
+  outline-offset: -7px;
+  box-shadow: 0 12px 32px rgba(73, 56, 47, 0.07);
+}
+
+.boxBtn {
+  display: block;
+  width: min(82vw, 340px);
+  margin: 0 auto -6px;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 24px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.boxBtn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 6px;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: glowPulse 5s ease-in-out infinite;
+}
+
+.float {
+  animation: floatY 4.8s ease-in-out infinite;
+}
+
+.lid {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bow {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+  animation: bowSway 4.8s ease-in-out infinite;
+}
+
+.boxBtn:hover .lid,
+.boxBtn:focus-visible .lid {
+  transform: translate(-2px, -13px) rotate(-3deg);
+}
+
+.open .lid {
+  transform: translate(-8px, -52px) rotate(-17deg);
+}
+
+.beam {
+  opacity: 0;
+  transition: opacity 0.7s ease 0.12s;
+}
+
+.open .beam {
+  opacity: 1;
+}
+
+.rise {
+  opacity: 0;
+}
+
+.open .rise {
+  animation: riseUp 1.5s ease-out var(--d) both;
+}
+
+.spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 3s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+
+.giftTitle {
+  margin: 4px 0 0;
+  color: var(--wine);
+  font-family: "Great Vibes", "Cormorant Garamond", Georgia, cursive;
+  font-size: clamp(46px, 11vw, 60px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.giftDescription {
+  max-width: 340px;
+  margin: 0 auto;
+  text-wrap: balance;
+  color: var(--muted);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.giftButton {
+  position: relative;
+  min-width: min(100%, 250px);
+  min-height: 48px;
+  margin-top: 26px;
+  padding: 12px 26px;
+  color: var(--wine);
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--gold);
+  border-radius: 40px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.giftButton:hover {
+  color: #fffdf9;
+  background: linear-gradient(115deg, #805057, #63373e);
+  box-shadow: 0 8px 20px rgba(99, 55, 62, 0.22);
+  transform: translateY(-2px);
+}
+
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes bowSway {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.5);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes riseUp {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(0, -110px) scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float,
+  .bow,
+  .glow,
+  .spark {
+    animation: none;
+  }
+
+  .spark {
+    opacity: 0.7;
+  }
+}

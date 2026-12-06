@@ -1,14 +1,14 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import classNames from "classnames/bind";
-import { FaGift } from "react-icons/fa";
 import Confetti from "react-dom-confetti";
 
 import styles from "./guestbook.module.scss";
 import GiftModal from "../giftmodal";
+import GiftBox from "../giftbox";
+import { Corner, Flourish, WaxSeal } from "./ornaments";
 import Sad from "@/app/icons/sad";
 import Angry from "@/app/icons/angry";
 import Love from "@/app/icons/love";
@@ -34,6 +34,46 @@ const WISH_IDEAS = [
 const RSVP_API_LINK = WISH_API_LINK
   ? WISH_API_LINK.replace(/\/wishes\/?$/, "/rsvps")
   : "";
+
+// Cánh hoa rơi nhẹ phía sau: [trái %, trên %, cỡ px, trễ s, thời gian s, lệch ngang px]
+const PETALS = Array.from({ length: 16 }, (_, i) => [
+  (i * 37 + 9) % 94,
+  (i * 23 + 4) % 92,
+  9 + ((i * 5) % 9),
+  (i * 1.9) % 10,
+  13 + ((i * 3) % 8),
+  (i % 2 ? 1 : -1) * (24 + ((i * 13) % 46)),
+]);
+
+function Petals() {
+  return (
+    <div className={cx("petals")} aria-hidden="true">
+      {PETALS.map(([left, top, size, delay, dur, drift], i) => (
+        <i
+          key={i}
+          style={{
+            left: `${left}%`,
+            top: `${top}%`,
+            "--s": `${size}px`,
+            "--d": `${delay}s`,
+            "--t": `${dur}s`,
+            "--x": `${drift}px`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function Quill() {
+  return (
+    <svg className={cx("quill")} viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z" />
+      <line x1="16" y1="8" x2="2" y2="22" />
+      <line x1="17.5" y1="15" x2="9" y2="15" />
+    </svg>
+  );
+}
 
 function GuestBook({ fName }) {
   const viewRef = useRef(null);
@@ -185,7 +225,6 @@ function GuestBook({ fName }) {
         );
       }
 
-      
       // Báo cho dải lời chúc hiện ngay lời vừa gửi
       window.dispatchEvent(
         new CustomEvent("wish-sent", {
@@ -225,29 +264,39 @@ function GuestBook({ fName }) {
 
   return (
     <div className={cx("wrapper")} data-rv-root>
+      <Petals />
+
       {/* ẢNH VÀ TIÊU ĐỀ */}
       <header className={cx("header")} ref={viewRef}>
         <div className={cx("headerHeading")}>
           <span className={cx("eyebrow")}>OUR WEDDING</span>
           <h2 className={cx("headerTitle")}>Sổ lưu bút</h2>
-          <span className={cx("ornament")}>✦ ❧ ✦</span>
+          <Flourish />
         </div>
 
         <div className={cx("imageWrap")}>
-          <div
-            className={cx("headerImage")}
-            style={{
-              backgroundImage: `url(${guestbookSection.image})`,
-              transform: isInViewBox
-                ? "translateX(0) rotate(0deg)"
-                : "translateX(-80px) rotate(-5deg)",
-              opacity: isInViewBox ? 1 : 0,
-              transition:
-                "transform 850ms cubic-bezier(.22,.61,.36,1), opacity 850ms ease",
-            }}
-          />
+          <div className={cx("photoBack", "back1")} />
+          <div className={cx("photoBack", "back2")} />
 
-          <div className={cx("imageFrame")} />
+          <div className={cx("photoFrame")}>
+            <div
+              className={cx("headerImage")}
+              style={{
+                backgroundImage: `url(${guestbookSection.image})`,
+                transform: isInViewBox
+                  ? "translateX(0) rotate(0deg)"
+                  : "translateX(-80px) rotate(-5deg)",
+                opacity: isInViewBox ? 1 : 0,
+                transition:
+                  "transform 850ms cubic-bezier(.22,.61,.36,1), opacity 850ms ease",
+              }}
+            />
+            <div className={cx("imageFrame")} />
+          </div>
+
+          <i className={cx("tape", "tapeL")} />
+          <i className={cx("tape", "tapeR")} />
+          <span className={cx("dateTag")}>20 · 12 · 2026</span>
         </div>
       </header>
 
@@ -260,7 +309,14 @@ function GuestBook({ fName }) {
           viewport={revealViewport}
           transition={revealTransition}
         >
-          <div className={cx("cardTopOrnament")}>✦</div>
+          <Corner pos="tl" />
+          <Corner pos="tr" />
+          <Corner pos="bl" />
+          <Corner pos="br" />
+
+          <div className={cx("badge", "sealBadge")}>
+            <WaxSeal />
+          </div>
 
           <span className={cx("sectionEyebrow")}>
             WEDDING INVITATION
@@ -274,11 +330,7 @@ function GuestBook({ fName }) {
             Rất mong bạn dành thời gian đến chung vui cùng chúng mình.
           </p>
 
-          <div className={cx("ornamentDivider")}>
-            <span />
-            <i>❧</i>
-            <span />
-          </div>
+          <Flourish />
 
           <h3 className={cx("fieldTitle")}>BẠN LÀ KHÁCH MỜI</h3>
 
@@ -424,7 +476,14 @@ function GuestBook({ fName }) {
           viewport={revealViewport}
           transition={revealTransition}
         >
-          <div className={cx("cardTopOrnament")}>✦</div>
+          <Corner pos="tl" />
+          <Corner pos="tr" />
+          <Corner pos="bl" />
+          <Corner pos="br" />
+
+          <div className={cx("badge", "quillBadge")}>
+            <Quill />
+          </div>
 
           <span className={cx("sectionEyebrow")}>
             A MESSAGE FROM YOU
@@ -436,11 +495,7 @@ function GuestBook({ fName }) {
             Những lời chúc yêu thương sẽ là món quà ý nghĩa dành cho chúng mình.
           </p>
 
-          <div className={cx("ornamentDivider")}>
-            <span />
-            <i>❧</i>
-            <span />
-          </div>
+          <Flourish />
 
           <div className={cx("wishEditor")}>
             <div className={cx("ideasArea")}>
@@ -493,16 +548,21 @@ function GuestBook({ fName }) {
               </AnimatePresence>
             </div>
 
-            <textarea
-              className={cx("wishTextarea")}
-              placeholder="Viết lời chúc của bạn tại đây..."
-              value={wish}
-              maxLength={300}
-              onChange={(event) => {
-                setWish(event.target.value);
-                setWishSent(false);
-              }}
-            />
+            <div className={cx("letter")}>
+              <textarea
+                className={cx("wishTextarea")}
+                placeholder="Viết lời chúc của bạn tại đây..."
+                value={wish}
+                maxLength={300}
+                onChange={(event) => {
+                  setWish(event.target.value);
+                  setWishSent(false);
+                }}
+              />
+              <span className={cx("miniStamp")} aria-hidden="true">
+                ♥
+              </span>
+            </div>
 
             <div className={cx("textareaFooter")}>
               <span>Thank you!</span>
@@ -538,40 +598,7 @@ function GuestBook({ fName }) {
         </motion.section>
 
         {/* ================= QUÀ MỪNG CƯỚI ================= */}
-        <motion.section
-          className={cx("giftCard")}
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{
-            once: true,
-            amount: 0.2,
-          }}
-          transition={revealTransition}
-        >
-          <div className={cx("giftIconWrap")}>
-            <FaGift className={cx("giftIcon")} />
-          </div>
-
-          <span className={cx("sectionEyebrow")}>
-            A WEDDING GIFT
-          </span>
-
-          <h2 className={cx("giftTitle")}>Quà mừng cưới</h2>
-
-          <p className={cx("giftDescription")}>
-            Sự hiện diện và những lời chúc của bạn đã là món quà quý giá
-            đối với chúng mình.
-          </p>
-
-          <button
-            type="button"
-            className={cx("giftButton")}
-            onClick={() => setIsOpenGift(true)}
-          >
-            <FaGift />
-            <span>GỬI QUÀ MỪNG CƯỚI</span>
-          </button>
-        </motion.section>
+        <GiftBox onOpen={() => setIsOpenGift(true)} />
       </main>
 
       <Confetti active={active} config={configConfetti} />

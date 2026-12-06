@@ -70,10 +70,10 @@ export default function Home() {
       {stage === "done" && <MagicSky />}
       {opened && (
         <>
-          <SectionFrame eyebrow="The couple" >
+          <SectionFrame no="01" variant="open" mark="COUPLE" eyebrow="The couple">
             <Profile />
           </SectionFrame>
-          <SectionFrame eyebrow="Love story" >
+          <SectionFrame no="02" variant="band" tone="sage" eyebrow="Love story">
             <PaperText>
               “Tình cảm ấy, chẳng cần cứ phải hét to lên cho cả thế giới biết, chỉ
               cần thủ thỉ cho một người là cả thế giới của mình nghe là đủ rồi.
@@ -81,28 +81,28 @@ export default function Home() {
               nhau, nắm tay nhau, rung động vì nhau. Cứ thế thôi là đủ rồi!”
             </PaperText>
           </SectionFrame>
-          <SectionFrame eyebrow="Gallery">
+          <SectionFrame no="03" variant="open" flip mark="ALBUM" eyebrow="Gallery">
             <Gallery title="The Album of Love" rows={galleryRows.slice(0, 3)} />
           </SectionFrame>
-          <SectionFrame eyebrow="Save the date">
+          <SectionFrame no="04" variant="arch" eyebrow="Save the date">
             <Invitation />
           </SectionFrame>
-          <SectionFrame eyebrow="Memories">
+          <SectionFrame no="05" variant="open" mark="MEMORIES" eyebrow="Memories">
             <Gallery rows={galleryRows.slice(3)} />
           </SectionFrame>
-          <SectionFrame eyebrow="Our album">
+          <SectionFrame no="06" variant="band" tone="champagne" eyebrow="Our album">
             <Album name={name}></Album>
           </SectionFrame>
-          <SectionFrame eyebrow="Guest book" >
+          <SectionFrame no="07" variant="stamp" eyebrow="Guest book">
             <GuestBook fName={name} />
           </SectionFrame>
-          <SectionFrame eyebrow="Countdown">
+          <SectionFrame no="08" variant="band" tone="blush" eyebrow="Countdown">
             <Timer />
           </SectionFrame>
-          <SectionFrame eyebrow="With love">
+          <SectionFrame no="09" variant="open" flip mark="LOVE" eyebrow="With love">
             <Final />
           </SectionFrame>
-          <SectionFrame eyebrow="Best wishes">
+          <SectionFrame no="10" variant="frame" eyebrow="Best wishes">
             <WishWall />
           </SectionFrame>
           <Footer />

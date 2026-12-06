@@ -1,4 +1,3 @@
-
 .wrapper {
   --ivory: #f8f4ed;
   --cream: #fffdf9;
@@ -8,6 +7,7 @@
   --muted: #88766a;
   --wine: #79434a;
 
+  position: relative;
   width: 100%;
   padding: 30px 18px 70px;
   color: var(--brown);
@@ -15,9 +15,61 @@
   font-family: inherit;
 }
 
+/* CÁNH HOA RƠI */
+
+.petals {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.petals i {
+  position: absolute;
+  width: var(--s);
+  height: calc(var(--s) * 1.35);
+  background: linear-gradient(135deg, #f8dcdc, #e6a4ab);
+  border-radius: 100% 0 100% 0;
+  opacity: 0;
+  animation: petalFall var(--t) ease-in-out var(--d) infinite;
+}
+
+@keyframes petalFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -20px, 0) rotate(0deg);
+  }
+
+  12% {
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: translate3d(calc(var(--x) * 0.5), 320px, 0) rotate(150deg);
+  }
+
+  88% {
+    opacity: 0.55;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--x), 640px, 0) rotate(320deg);
+  }
+}
+
+.header,
+.container {
+  position: relative;
+  z-index: 1;
+}
+
+/* TIÊU ĐỀ + ẢNH */
+
 .header {
   width: min(100%, 850px);
-  margin: 0 auto 48px;
+  margin: 0 auto 86px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -25,7 +77,7 @@
 
 .headerHeading {
   text-align: center;
-  margin-bottom: 22px;
+  margin-bottom: 14px;
 }
 
 .eyebrow,
@@ -38,30 +90,84 @@
   text-transform: uppercase;
 }
 
-.headerTitle {
-  margin: 10px 0 5px;
-  color: var(--wine);
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(38px, 7vw, 58px);
-  font-weight: 600;
-  line-height: 1.1;
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
 }
 
-.ornament {
-  display: block;
-  margin-top: 12px;
-  color: var(--gold);
-  font-size: 22px;
+.eyebrow::before,
+.eyebrow::after {
+  width: 38px;
+  height: 1px;
+  content: "";
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.eyebrow::after {
+  transform: rotate(180deg);
+}
+
+.headerTitle {
+  margin: 12px 0 0;
+  color: var(--wine);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(42px, 8vw, 64px);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.1;
+  background: linear-gradient(100deg, #79434a 30%, #b4875a 50%, #79434a 70%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: titleShine 7s ease-in-out infinite;
+}
+
+@keyframes titleShine {
+  0%,
+  100% {
+    background-position: 100% 0;
+  }
+
+  50% {
+    background-position: 0 0;
+  }
 }
 
 .imageWrap {
   position: relative;
   width: min(100%, 500px);
+  margin: 0 auto;
+}
+
+.photoBack {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: #f3e9d8;
+  border: 1px solid var(--gold-light);
+  box-shadow: 0 8px 20px rgba(73, 56, 47, 0.07);
+}
+
+.back1 {
+  transform: rotate(-3.4deg) translate(-5px, 5px);
+}
+
+.back2 {
+  background: #fbf6ec;
+  transform: rotate(2.6deg) translate(5px, 3px);
+}
+
+.photoFrame {
+  position: relative;
+  z-index: 1;
   aspect-ratio: 16 / 9;
   padding: 12px;
-  border: 1px solid var(--gold-light);
   background: var(--cream);
-  box-shadow: 0 12px 35px rgba(73, 56, 47, 0.09);
+  border: 1px solid var(--gold-light);
+  box-shadow: 0 16px 38px rgba(73, 56, 47, 0.14);
 }
 
 .headerImage {
@@ -69,44 +175,135 @@
   inset: 12px;
   background-size: cover;
   background-position: center;
-  transition:
-    transform 0.9s ease,
-    opacity 0.9s ease;
 }
 
 .imageFrame {
   position: absolute;
   inset: 19px;
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   pointer-events: none;
 }
+
+.tape {
+  position: absolute;
+  z-index: 3;
+  top: -13px;
+  width: 78px;
+  height: 25px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 6px,
+      rgba(255, 255, 255, 0.28) 6px 7px
+    ),
+    rgba(226, 205, 168, 0.72);
+  box-shadow: 0 2px 5px rgba(73, 56, 47, 0.12);
+}
+
+.tapeL {
+  left: -8px;
+  transform: rotate(-38deg);
+}
+
+.tapeR {
+  right: -8px;
+  transform: rotate(38deg);
+}
+
+.dateTag {
+  position: absolute;
+  z-index: 3;
+  right: -10px;
+  bottom: -17px;
+  padding: 7px 16px 6px;
+  color: #f6e8d2;
+  background: linear-gradient(115deg, #805057, #63373e);
+  box-shadow: 0 8px 16px rgba(99, 55, 62, 0.28);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+/* THẺ NỘI DUNG */
 
 .container {
   width: min(100%, 760px);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 74px;
 }
 
 .sectionCard {
   position: relative;
   width: 100%;
-  padding: 42px clamp(20px, 5vw, 52px);
+  padding: 66px clamp(20px, 5vw, 52px) 80px;
   overflow: visible;
   text-align: center;
   background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(250, 246, 238, 0.98));
+    radial-gradient(ellipse at 50% 0%, rgba(223, 207, 181, 0.26), transparent 55%),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.97), rgba(250, 246, 238, 0.98));
   border: 1px solid var(--gold-light);
-  outline: 1px solid rgba(182, 155, 115, 0.25);
+  outline: 1px solid rgba(182, 155, 115, 0.28);
   outline-offset: -7px;
-  box-shadow: 0 12px 32px rgba(73, 56, 47, 0.07);
+  box-shadow:
+    0 14px 34px rgba(73, 56, 47, 0.08),
+    0 2px 0 rgba(255, 255, 255, 0.8) inset;
 }
 
-.cardTopOrnament {
-  margin-bottom: 12px;
-  color: var(--gold);
-  font-size: 24px;
+.badge {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+}
+
+.sealBadge {
+  width: 86px;
+  height: 86px;
+}
+
+.quillBadge {
+  width: 66px;
+  height: 66px;
+  background: radial-gradient(circle at 35% 30%, #fffdf9, #f3e8d6);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 6px var(--cream),
+    0 0 0 7px var(--gold-light),
+    0 8px 18px rgba(73, 56, 47, 0.12);
+}
+
+.quill {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: var(--wine);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: quillWrite 3.6s ease-in-out infinite;
+}
+
+@keyframes quillWrite {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  30% {
+    transform: rotate(-8deg) translate(-1px, 1px);
+  }
+
+  60% {
+    transform: rotate(4deg);
+  }
 }
 
 .invitationText {
@@ -118,13 +315,22 @@
 }
 
 .guestName {
-  margin: 5px 0 12px;
+  margin: 4px 0 14px;
   color: var(--wine);
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(35px, 7vw, 48px);
-  font-weight: 700;
-  line-height: 1.15;
+  font-family: "Great Vibes", "Cormorant Garamond", Georgia, cursive;
+  font-size: clamp(46px, 10vw, 66px);
+  font-weight: 400;
+  line-height: 1.2;
   overflow-wrap: anywhere;
+}
+
+.guestName::after {
+  display: block;
+  width: 130px;
+  height: 1px;
+  margin: 8px auto 0;
+  content: "";
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 
 .invitationDescription,
@@ -134,31 +340,6 @@
   color: var(--muted);
   font-size: 14px;
   line-height: 1.8;
-}
-
-.ornamentDivider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  width: min(100%, 300px);
-  margin: 25px auto;
-  color: var(--gold);
-}
-
-.ornamentDivider span {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold-light));
-}
-
-.ornamentDivider span:last-child {
-  transform: rotate(180deg);
-}
-
-.ornamentDivider i {
-  font-size: 23px;
-  font-style: normal;
 }
 
 .fieldTitle {
@@ -187,15 +368,15 @@
   min-height: 58px;
   padding: 13px 16px;
   color: var(--brown);
-  background: rgba(255, 255, 255, 0.76);
+  background: rgba(255, 255, 255, 0.78);
   border: 1px solid var(--gold-light);
   border-radius: 5px;
   cursor: pointer;
   transition:
-    background 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.2s ease;
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
   font-size: 14px;
   font-weight: 600;
 }
@@ -204,7 +385,8 @@
 .attendanceTile:hover {
   border-color: var(--gold);
   background: #fffaf2;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(73, 56, 47, 0.08);
 }
 
 .selectTile input,
@@ -224,13 +406,25 @@
   border: 1.5px solid #b9a58b;
   border-radius: 50%;
   background: #fff;
+  transition: border-color 0.25s ease;
 }
 
 .selected {
   color: var(--wine);
   border-color: var(--gold);
-  background: #f8efe2;
-  box-shadow: inset 0 0 0 1px rgba(182, 155, 115, 0.25);
+  background: linear-gradient(135deg, #fbf1e3, #f4e5d0);
+  box-shadow:
+    inset 0 0 0 1px rgba(182, 155, 115, 0.3),
+    0 8px 18px rgba(121, 67, 74, 0.1);
+}
+
+.selected::after {
+  position: absolute;
+  top: 3px;
+  right: 7px;
+  color: var(--gold);
+  content: "✦";
+  font-size: 9px;
 }
 
 .selected .radioMark {
@@ -243,6 +437,17 @@
   content: "";
   border-radius: 50%;
   background: var(--wine);
+  animation: dotPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes dotPop {
+  from {
+    transform: scale(0);
+  }
+
+  to {
+    transform: scale(1);
+  }
 }
 
 .locked {
@@ -279,6 +484,31 @@
   color: var(--gold);
   font-size: 18px;
   text-align: center;
+  transition: color 0.25s ease;
+}
+
+.selected .attendanceSymbol {
+  color: var(--wine);
+  animation: heartBeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  14% {
+    transform: scale(1.3);
+  }
+
+  28% {
+    transform: scale(1);
+  }
+
+  42% {
+    transform: scale(1.18);
+  }
 }
 
 .primaryButton {
@@ -289,27 +519,63 @@
   gap: 12px;
   width: min(100%, 360px);
   min-height: 54px;
-  margin: 26px auto 0;
+  margin: 28px auto 0;
   padding: 14px 22px;
+  overflow: hidden;
   color: #fffdf9;
   background: linear-gradient(115deg, #805057, #63373e);
   border: 1px solid #9b7470;
   border-radius: 3px;
-  box-shadow: 0 7px 17px rgba(99, 55, 62, 0.17);
+  box-shadow: 0 8px 18px rgba(99, 55, 62, 0.2);
   cursor: pointer;
   font-family: inherit;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.12em;
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    opacity 0.2s ease;
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.primaryButton::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 65%
+  );
+  transform: translateX(-130%);
+  animation: buttonShine 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.primaryButton::after {
+  position: absolute;
+  inset: 3px;
+  content: "";
+  border: 1px solid rgba(223, 207, 181, 0.42);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+@keyframes buttonShine {
+  0%,
+  55% {
+    transform: translateX(-130%);
+  }
+
+  100% {
+    transform: translateX(130%);
+  }
 }
 
 .primaryButton:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(99, 55, 62, 0.23);
+  box-shadow: 0 12px 24px rgba(99, 55, 62, 0.27);
 }
 
 .primaryButton:disabled {
@@ -335,7 +601,8 @@
   margin: 8px 0 10px;
   color: var(--wine);
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(36px, 6vw, 46px);
+  font-size: clamp(38px, 6vw, 48px);
+  font-style: italic;
   font-weight: 600;
   line-height: 1.1;
 }
@@ -351,7 +618,7 @@
   z-index: 8;
   display: flex;
   justify-content: center;
-  margin-bottom: 17px;
+  margin-bottom: 20px;
 }
 
 .ideasButton {
@@ -370,6 +637,14 @@
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.ideasButton:hover {
+  background: #f8ecda;
+  box-shadow: 0 6px 14px rgba(182, 155, 115, 0.2);
 }
 
 .ideasButton > span:first-child {
@@ -424,6 +699,11 @@
   font-size: 19px;
   font-style: italic;
   line-height: 1.4;
+  transition: color 0.2s ease;
+}
+
+.ideaItem:hover {
+  color: var(--wine);
 }
 
 .ideaItem:last-child {
@@ -436,29 +716,62 @@
   font-style: normal;
 }
 
+/* Trang giấy kẻ dòng */
+
+.letter {
+  position: relative;
+}
+
 .wishTextarea {
   display: block;
   width: 100%;
-  min-height: 170px;
-  padding: 19px 20px;
+  min-height: 192px;
+  padding: 16px 20px 16px 62px;
   resize: vertical;
   color: var(--brown);
-  background: #fffefa;
+  --m: 46px;
+
+  background-color: #fffefa;
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent calc(var(--m) - 1px),
+      rgba(121, 67, 74, 0.22) calc(var(--m) - 1px),
+      rgba(121, 67, 74, 0.22) var(--m),
+      transparent var(--m)
+    ),
+    linear-gradient(#fffefa, #fffefa),
+    linear-gradient(transparent 31px, rgba(182, 155, 115, 0.32) 31px);
+  background-size:
+    100% 100%,
+    100% 18px,
+    100% 32px;
+  background-position:
+    0 0,
+    0 0,
+    0 16px;
+  background-repeat: no-repeat, no-repeat, repeat-y;
+  background-attachment: local;
   border: 1px solid var(--gold-light);
-  border-radius: 5px;
+  border-radius: 3px;
   outline: none;
-  box-shadow: inset 0 2px 8px rgba(73, 56, 47, 0.035);
+  box-shadow:
+    inset 0 2px 10px rgba(73, 56, 47, 0.04),
+    0 8px 20px rgba(73, 56, 47, 0.05);
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 19px;
-  line-height: 1.6;
+  font-size: 21px;
+  font-style: italic;
+  line-height: 32px;
   transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .wishTextarea:focus {
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(182, 155, 115, 0.12);
+  box-shadow:
+    0 0 0 3px rgba(182, 155, 115, 0.14),
+    0 8px 20px rgba(73, 56, 47, 0.07);
 }
 
 .wishTextarea::placeholder {
@@ -466,12 +779,36 @@
   font-style: italic;
 }
 
+.miniStamp {
+  position: absolute;
+  top: -14px;
+  right: -9px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 54px;
+  color: var(--wine);
+  background: #fffaf2;
+  border: 2px dotted var(--gold);
+  box-shadow: 0 5px 10px rgba(73, 56, 47, 0.14);
+  font-size: 20px;
+  pointer-events: none;
+  transform: rotate(6deg);
+}
+
+.miniStamp::before {
+  position: absolute;
+  inset: 4px;
+  content: "";
+  border: 1px solid var(--gold-light);
+}
+
 .textareaFooter {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 9px;
+  margin-top: 10px;
   color: var(--muted);
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 16px;
@@ -495,136 +832,7 @@
 
 .wishButton > span {
   font-size: 19px;
-}
-
-/* XEM LỜI CHÚC */
-
-.viewWishesWrap {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  padding: 2px 0;
-}
-
-.viewWishesButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  width: min(100%, 420px);
-  min-height: 58px;
-  padding: 14px 22px;
-  color: var(--wine);
-  background: transparent;
-  border: 1px solid var(--gold);
-  border-radius: 3px;
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.15em;
-  transition:
-    background 0.2s ease,
-    color 0.2s ease;
-}
-
-.viewWishesButton:hover {
-  color: #fff;
-  background: var(--wine);
-}
-
-.bookIcon {
-  color: var(--gold);
-  font-size: 23px;
-}
-
-/* QUÀ MỪNG CƯỚI - CUỐI TRANG */
-
-.giftCard {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  padding: 38px 25px 40px;
-  overflow: hidden;
-  text-align: center;
-  background:
-    radial-gradient(circle at 50% 0%, rgba(223, 207, 181, 0.22), transparent 55%),
-    linear-gradient(145deg, #fffdf9, #f7f0e6);
-  border: 1px solid var(--gold-light);
-  outline: 1px solid rgba(182, 155, 115, 0.22);
-  outline-offset: -7px;
-  box-shadow: 0 10px 28px rgba(73, 56, 47, 0.06);
-}
-
-.giftIconWrap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-  margin-bottom: 17px;
-  color: var(--wine);
-  background: #f5eadb;
-  border: 1px solid var(--gold-light);
-  border-radius: 50%;
-  box-shadow: 0 5px 14px rgba(73, 56, 47, 0.08);
-}
-
-.giftIcon {
-  width: 25px;
-  height: 25px;
-}
-
-.giftTitle {
-  margin: 8px 0 10px;
-  color: var(--wine);
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(34px, 6vw, 43px);
-  font-weight: 600;
-}
-
-.giftDescription {
-  max-width: 440px;
-  margin: 0 auto;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-.giftButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 11px;
-  min-width: min(100%, 280px);
-  min-height: 51px;
-  margin-top: 23px;
-  padding: 13px 23px;
-  color: #fffdf9;
-  background: linear-gradient(115deg, #805057, #63373e);
-  border: 1px solid #9b7470;
-  border-radius: 3px;
-  box-shadow: 0 7px 17px rgba(99, 55, 62, 0.15);
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.giftButton:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(99, 55, 62, 0.22);
-}
-
-.giftButton svg {
-  width: 17px;
-  height: 17px;
+  animation: heartBeat 2.4s ease-in-out infinite;
 }
 
 /* RESPONSIVE */
@@ -635,15 +843,24 @@
   }
 
   .header {
-    margin-bottom: 30px;
+    margin-bottom: 78px;
   }
 
   .container {
-    gap: 20px;
+    gap: 66px;
   }
 
   .sectionCard {
-    padding: 34px 17px;
+    padding: 62px 17px 76px;
+  }
+
+  .tape {
+    width: 62px;
+  }
+
+  .dateTag {
+    right: -4px;
+    font-size: 13px;
   }
 
   .sideOptions {
@@ -668,9 +885,14 @@
   }
 
   .wishTextarea {
-    min-height: 155px;
-    padding: 15px;
-    font-size: 18px;
+    min-height: 192px;
+    padding: 16px 14px 16px 54px;
+    font-size: 20px;
+    --m: 38px;
+  }
+
+  .miniStamp {
+    right: -3px;
   }
 
   .ideasPanel {
@@ -679,10 +901,6 @@
 
   .ideaItem {
     font-size: 18px;
-  }
-
-  .giftCard {
-    padding: 33px 19px 35px;
   }
 }
 
@@ -703,5 +921,23 @@
   .primaryButton {
     padding: 13px 12px;
     font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petals {
+    display: none;
+  }
+
+  .headerTitle,
+  .quill,
+  .primaryButton::before,
+  .selected .attendanceSymbol,
+  .wishButton > span {
+    animation: none;
+  }
+
+  .headerTitle {
+    background-position: 50% 0;
   }
 }
