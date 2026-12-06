@@ -1,16 +1,242 @@
-.root{position:fixed;inset:0;z-index:50;perspective:1800px;overflow:hidden;&.s-card{pointer-events:none}}
-.leaf{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;backface-visibility:hidden;cursor:pointer;
-  transition:transform 2s cubic-bezier(.65,0,.25,1);box-shadow:0 0 40px rgba(0,0,0,.25);
-  &::before{content:"";position:absolute;top:0;bottom:0;width:100vw;background:url(/images/door.jpg) center/cover no-repeat}}
-.l{left:0;transform-origin:left center;&::before{left:0}}
-.r{right:0;transform-origin:right center;&::before{right:0}}
-.s-card .l{transform:rotateY(-112deg)}
-.s-card .r{transform:rotateY(112deg)}
-.s-card .leaf{pointer-events:none}
-.hint{position:absolute;left:0;right:0;bottom:6vh;text-align:center;z-index:2;color:#7a5a22;font-size:1.2rem;letter-spacing:.3em;text-transform:uppercase;font-weight:600;
-  animation:pulse 2s ease-in-out infinite;transition:opacity .6s;text-shadow:0 1px 0 rgba(255,255,255,.6)}
-.s-card .hint{opacity:0;pointer-events:none}
-@keyframes pulse{50%{opacity:.35}}
+// Hộp thư LOVE POST. --W = bề rộng hộp thư, mọi kích thước khác tính theo --W nên co giãn đúng ở mọi màn hình.
+// --p = tiến độ kéo thư (0 → 1), do doors.js cập nhật.
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  --W: min(70vw, 400px, 42vh);
+  --p: 0;
+}
+@supports (height: 1svh) {
+  .root {
+    --W: min(70vw, 400px, 42svh);
+  }
+}
+.s-card {
+  pointer-events: none;
+}
 
-// Màn hình ngang (máy tính, tablet ngang) dùng ảnh cửa ngang
-@media (min-aspect-ratio:1/1){.leaf::before{background-image:url(/images/door-desktop.jpg)}}
+.scene {
+  position: absolute;
+  inset: 0;
+  background: #8aa06b;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 1.25s cubic-bezier(0.7, 0, 0.2, 1) 0.6s;
+  will-change: transform;
+}
+.s-card .scene {
+  transform: translateY(-101%);
+}
+
+.garden {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+// Cánh cổng xanh + tay nắm đồng ở bên trái
+.gate {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: max(0px, calc(max(21vw, 50vw - 260px) - 74px));
+  width: 22px;
+  background: linear-gradient(90deg, #3a4a2d, #52653d 60%, #46583a);
+  box-shadow: 3px 0 10px rgba(30, 40, 20, 0.35);
+}
+.plate {
+  position: absolute;
+  top: 60%;
+  left: 2px;
+  width: 20px;
+  height: 84px;
+  background: linear-gradient(90deg, #8c7a3c, #c4ad63 50%, #7a6a30);
+  border-radius: 2px;
+}
+.knob {
+  position: absolute;
+  top: calc(60% + 30px);
+  left: 8px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e6d492, #a58e4a 55%, #5f4f22);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
+}
+
+// Mảng tường trát vữa màu be
+.panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: max(21vw, calc(50vw - 260px));
+  width: min(79vw, 520px);
+  background-color: #d6c8b6;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #ddd0c0, #d3c4b1);
+  box-shadow: -10px 0 26px rgba(40, 50, 30, 0.25), 10px 0 26px rgba(40, 50, 30, 0.18);
+}
+
+.stack {
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  width: var(--W);
+  margin-left: calc(var(--W) / -2);
+  transform: translateY(calc(var(--W) * -0.16 * var(--p)));
+  transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.dragging .stack,
+.dragging .letter {
+  transition: none;
+}
+
+.box {
+  display: block;
+  width: 100%;
+  height: auto;
+  position: relative;
+  z-index: 1;
+}
+
+// Vùng cắt: lá thư chỉ hiện từ mép dưới nắp hộp trở xuống
+.clip {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--W) * 0.4);
+  left: calc(var(--W) * 0.1125);
+  width: calc(var(--W) * 0.775);
+  height: 150vh;
+  overflow: hidden;
+}
+.clip::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(var(--W) * 0.05);
+  background: linear-gradient(rgba(25, 32, 18, 0.55), transparent);
+  pointer-events: none;
+}
+.letter {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(var(--W) * 1.45);
+  cursor: grab;
+  transform: translateY(calc(var(--W) * (-1.22 + 1.13 * var(--p))));
+  transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  outline: none;
+}
+.inner {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: calc(var(--W) * 0.03) calc(var(--W) * 0.034) calc(var(--W) * 0.03);
+  background: #fbebe3;
+  box-shadow: 0 8px 18px rgba(30, 25, 15, 0.28);
+  color: #2b1d16;
+  animation: nudge 3.2s ease-in-out infinite;
+}
+.dragging .inner,
+.s-card .inner {
+  animation: none;
+}
+.mast {
+  font-family: "Bodoni Moda", "Playfair Display", "Times New Roman", serif;
+  font-weight: 500;
+  font-size: calc(var(--W) * 0.239);
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+.rule {
+  display: flex;
+  justify-content: space-between;
+  margin: calc(var(--W) * 0.018) 0 calc(var(--W) * 0.022);
+  padding-top: calc(var(--W) * 0.008);
+  border-top: 1px solid #2b1d16;
+  font-family: "Playfair Display", serif;
+  font-size: max(5px, calc(var(--W) * 0.024));
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.pic {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center 30%;
+  pointer-events: none;
+}
+.names {
+  display: flex;
+  flex-direction: column;
+  margin-top: calc(var(--W) * 0.03);
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: calc(var(--W) * 0.088);
+  line-height: 1.1;
+}
+.names b {
+  font-weight: 400;
+  color: #a8845a;
+}
+
+// Chữ hướng dẫn phía dưới hộp thư
+.copy {
+  position: absolute;
+  z-index: 5;
+  top: calc(var(--W) * 0.633 + var(--W) * 0.18);
+  left: -10%;
+  width: 120%;
+  text-align: center;
+  pointer-events: none;
+  opacity: calc(1 - var(--p) * 1.4);
+  p {
+    margin: 0;
+  }
+}
+.l1 {
+  font-family: "Cormorant Garamond", "Playfair Display", serif;
+  font-size: calc(var(--W) * 0.07);
+  color: #3a3328;
+}
+.l2 {
+  margin-top: calc(var(--W) * 0.03);
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: calc(var(--W) * 0.165);
+  line-height: 1.1;
+  color: #2b261d;
+  padding: 0 6%;
+  overflow-wrap: anywhere;
+}
+.hint {
+  display: inline-block;
+  margin-top: calc(var(--W) * 0.2) !important;
+  padding-bottom: 2px;
+  border-bottom: 1px solid rgba(43, 38, 29, 0.35);
+  font-family: "Cormorant Garamond", "Playfair Display", serif;
+  font-size: calc(var(--W) * 0.064);
+  color: #3a3328;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+@keyframes nudge {
+  0%, 70%, 100% {
+    transform: translateY(0);
+  }
+  82% {
+    transform: translateY(calc(var(--W) * 0.035));
+  }
+}

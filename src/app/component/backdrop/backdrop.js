@@ -2,40 +2,28 @@
 import { useEffect, useRef } from "react";
 
 // =====================================================================
-//  NỀN "BÌA TẠP CHÍ LOVE" — giấy ngà phớt hồng, chữ in nghiêng biên tập
-//  • Giấy ngà có vân giấy + khung mảnh + dòng chữ nhỏ ở đầu trang như tạp chí
-//  • Chữ khổng lồ mờ (LOVE, tên cô dâu chú rể, ngày cưới) trôi theo lúc cuộn
-//  • Nhãn đánh số ở lề (02 / THE INVITATION ...), mã vạch ở cuối
-//  • Ảnh cưới của bạn trong khung chữ nhật / vòm có khối màu be lệch phía sau
-//  Chỉnh ở: BACKDROP, PHOTOS, SCENES, SPRITES.
+//  NỀN "BÌA TẠP CHÍ LOVE" — bản NHẸ, MƯỢT
+//  • Lớp nền giấy ngà (vân giấy, khung, chữ lề) chỉ vẽ MỘT LẦN, không vẽ lại khi cuộn.
+//  • Lớp động chỉ vẽ vài thứ nhỏ (chữ khổng lồ mờ, nhãn đánh số, ảnh trong khung) khi có cuộn.
+//  Chỉnh ở: BACKDROP, PHOTOS, SPRITES.
 // =====================================================================
 export const BACKDROP = {
-  ink: "#2b1d16",     // màu mực
-  tan: "#cdb08c",     // khối màu be sau ảnh
-  accent: "#a8845a",  // vàng nâu cho chữ nghiêng
+  ink: "#2b1d16",
+  tan: "#cdb08c",
+  accent: "#a8845a",
   issue: "THE WEDDING ISSUE",
   edition: "SPECIAL EDITION",
   runner: "ANH DŨNG & NGỌC HUYỀN  —  20.12.2026  —  THE WEDDING ISSUE",
-  frame: true,        // khung mảnh quanh trang
-  furniture: true,    // dòng chữ đầu trang + chữ dọc ở lề (chỉ máy tính)
+  paper: ["#f9ede5", "#f5e6db", "#eedccf"],
+  frame: true,
+  furniture: true, // dòng chữ đầu trang + chữ dọc ở lề (chỉ máy tính)
 };
 
-// Ảnh cưới hiện trong nền. Thay bằng ảnh đẹp nhất của bạn.
 export const PHOTOS = [
   "/images/p09.jpg", "/images/p10.jpg", "/images/p11.jpg", "/images/p12.jpg",
   "/images/p13.jpg", "/images/p14.jpg", "/images/p15.jpg",
 ];
 
-// 3 sắc độ giấy ngà, chuyển mềm từ đầu xuống cuối trang
-export const SCENES = [
-  { paper: ["#f9ede5", "#f5e6db", "#eedccf"] },
-  { paper: ["#faefe7", "#f6e9df", "#f0e0d3"] },
-  { paper: ["#f8ece3", "#f3e3d7", "#ebd8c9"] },
-];
-
-// at = vị trí trang (0 đầu → 1 cuối), span = độ rộng xuất hiện, s = tốc độ trôi.
-// text: f / mf = cỡ chữ so với bề rộng màn hình (máy tính / điện thoại), max = cỡ tối đa (px).
-// photo: x,y = tâm (mx = x trên điện thoại), style = block | arch.
 export const SPRITES = [
   { t: "text", text: "LOVE", mast: true, f: 0.24, mf: 0.55, max: 520, x: 0.5, y: 0.5, at: 0.1, span: 0.12, s: 0.25, a: 0.07 },
   { t: "photo", n: 0, style: "block", at: 0.2, span: 0.11, x: 0.16, mx: 0.1, y: 0.5, s: 0.55 },
@@ -55,7 +43,6 @@ export const SPRITES = [
   { t: "barcode", at: 0.98, span: 0.08 },
 ];
 
-// ---------------------------------------------------------------------
 const rng = (s) => () => {
   s |= 0; s = (s + 0x6d2b79f5) | 0;
   let t = Math.imul(s ^ (s >>> 15), 1 | s);
@@ -67,7 +54,6 @@ const env = (p, at, span) => { const u = Math.max(0, 1 - Math.abs(p - at) / span
 const SERIF = '"Playfair Display","Cormorant Garamond","Times New Roman",serif';
 const MAST = '"Bodoni Moda","Playfair Display","Times New Roman",serif';
 
-// Chữ viết hoa cách đều như tạp chí. align: l | c | r
 function track(c, str, x, y, gap, align = "l") {
   const ws = [...str].map((ch) => c.measureText(ch).width), total = ws.reduce((a, b) => a + b, 0) + gap * (ws.length - 1);
   let cx = align === "c" ? x - total / 2 : align === "r" ? x - total : x;
@@ -89,12 +75,11 @@ function paperTexture(c, w, h) {
   tc.putImageData(id, 0, 0); c.fillStyle = c.createPattern(t, "repeat"); c.fillRect(0, 0, w, h);
 }
 
-// Nền giấy ngà + khung + dòng chữ đầu trang + chữ dọc ở lề
-function buildBase(w, h, dpr, si) {
+function buildBase(w, h, dpr) {
   const b = document.createElement("canvas"); b.width = w * dpr; b.height = h * dpr;
   const c = b.getContext("2d"); c.scale(dpr, dpr);
   const g = c.createLinearGradient(0, 0, w * 0.25, h);
-  SCENES[si].paper.forEach((col, i, a) => g.addColorStop(i / (a.length - 1), col)); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  BACKDROP.paper.forEach((col, i, a) => g.addColorStop(i / (a.length - 1), col)); c.fillStyle = g; c.fillRect(0, 0, w, h);
   const m = c.createRadialGradient(w / 2, h * 0.4, 0, w / 2, h * 0.4, Math.max(w, h) * 0.7);
   m.addColorStop(0, "rgba(255,250,244,.7)"); m.addColorStop(1, "rgba(255,250,244,0)"); c.fillStyle = m; c.fillRect(0, 0, w, h);
   paperTexture(c, w, h);
@@ -112,7 +97,6 @@ function buildBase(w, h, dpr, si) {
   return b;
 }
 
-// Thẻ ảnh dựng sẵn: khối be lệch phía sau + ảnh (chữ nhật hoặc vòm)
 function makeCard(im, style, W, dpr) {
   const ch = style === "arch" ? W * 1.5 : W * 1.3, off = W * 0.09, pad = 34;
   const cv = document.createElement("canvas"); cv.width = (W + off + pad * 2) * dpr; cv.height = (ch + off + pad * 2) * dpr;
@@ -129,7 +113,6 @@ function makeCard(im, style, W, dpr) {
   return cv;
 }
 
-// Vẽ một phần tử theo vị trí cuộn (dùng chung cho component và kiểm thử)
 export function drawSprite(ctx, sp, S) {
   const { w, h, p, pageH, mob, dpr } = S, e = env(p, sp.at, sp.span); if (e < 0.01) return;
   const dy = -(p - sp.at) * pageH * (sp.s || 0);
@@ -160,41 +143,43 @@ export function drawSprite(ctx, sp, S) {
   }
 }
 
+const layer = (z) => ({ position: "fixed", inset: 0, width: "100%", height: "100%", zIndex: z, pointerEvents: "none" });
+
 export default function Backdrop() {
-  const ref = useRef(null);
+  const baseRef = useRef(null), topRef = useRef(null);
   useEffect(() => {
-    const cv = ref.current, ctx = cv.getContext("2d"), N = SCENES.length;
-    let w = 0, h = 0, dpr = 1, raf, dirty = true, bufs = [], timer;
+    const bc = baseRef.current, tc = topRef.current, bctx = bc.getContext("2d"), ctx = tc.getContext("2d");
+    let w = 0, h = 0, dpr = 1, bdpr = 1, raf, dirty = true, maxScroll = 1;
     const S = { cards: {}, photos: [] };
-    S.photos = PHOTOS.map((s) => { const im = new Image(); im.onload = () => (dirty = true); im.src = s; return im; });
-    const get = (i) => bufs[i] || (bufs[i] = buildBase(w, h, dpr, i));
-    const prebuild = (i) => { if (i < N) timer = setTimeout(() => { get(i); prebuild(i + 1); }, 400); };
+    S.photos = PHOTOS.map((s) => { const im = new Image(); im.decoding = "async"; im.onload = () => (dirty = true); im.src = s; return im; });
+    const paintBase = () => { bctx.setTransform(1, 0, 0, 1, 0, 0); bctx.clearRect(0, 0, bc.width, bc.height); bctx.drawImage(buildBase(w, h, bdpr), 0, 0); };
     const resize = () => {
       if (w && Math.abs(innerWidth - w) < 2 && Math.abs(innerHeight - h) < 140) return;
-      w = innerWidth; h = innerHeight; dpr = Math.max(1, Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(2e6 / (w * h))));
-      cv.width = w * dpr; cv.height = h * dpr; bufs = []; S.cards = {}; get(0); clearTimeout(timer); prebuild(1); dirty = true;
+      w = innerWidth; h = innerHeight;
+      bdpr = Math.max(1, Math.min(devicePixelRatio || 1, 2, Math.sqrt(4e6 / (w * h)))); dpr = Math.max(1, Math.min(devicePixelRatio || 1, 1.5));
+      bc.width = w * bdpr; bc.height = h * bdpr; tc.width = w * dpr; tc.height = h * dpr; S.cards = {}; paintBase(); dirty = true;
     };
-    // Tải xong font thì dựng lại để chữ đúng kiểu
-    if (document.fonts) Promise.all([document.fonts.load('500 40px "Bodoni Moda"'), document.fonts.load('italic 400 40px "Playfair Display"'), document.fonts.load('500 12px "Playfair Display"')]).then(() => { bufs = []; dirty = true; }).catch(() => {});
-    // Chỉ đo chiều cao trang khi nó đổi, tránh ép trình duyệt tính lại bố cục mỗi khung hình
-    let max = 1;
-    const sizes = new ResizeObserver(() => { max = Math.max(1, document.documentElement.scrollHeight - innerHeight); dirty = true; });
-    sizes.observe(document.body);
+    // Chiều cao trang lấy từ bộ theo dõi kích thước, KHÔNG đọc trực tiếp mỗi lần cuộn (tránh ép trình duyệt tính lại bố cục)
+    const ro = new ResizeObserver(() => { maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight); dirty = true; });
+    ro.observe(document.body);
+    if (document.fonts) Promise.all([document.fonts.load('500 40px "Bodoni Moda"'), document.fonts.load('italic 400 40px "Playfair Display"'), document.fonts.load('500 12px "Playfair Display"')]).then(() => { paintBase(); dirty = true; }).catch(() => {});
     const draw = () => {
       raf = requestAnimationFrame(draw);
       if (!dirty) return; dirty = false;
-      const p = Math.min(1, Math.max(0, scrollY / max));
-      const f = p * (N - 1), i0 = Math.min(N - 1, Math.floor(f)), i1 = Math.min(N - 1, i0 + 1), u = f - i0, e = u * u * (3 - 2 * u);
-      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.drawImage(get(i0), 0, 0);
-      if (e > 0.01 && i1 !== i0) { ctx.globalAlpha = e; ctx.drawImage(get(i1), 0, 0); ctx.globalAlpha = 1; }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      Object.assign(S, { w, h, p, pageH: max + h, mob: w < 768, dpr });
+      const p = Math.min(1, Math.max(0, scrollY / maxScroll));
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, tc.width, tc.height); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      Object.assign(S, { w, h, p, pageH: maxScroll + h, mob: w < 768, dpr });
       SPRITES.forEach((sp) => drawSprite(ctx, sp, S));
     };
-    const onScroll = () => (dirty = true), onResize = () => resize();
+    const onScroll = () => (dirty = true);
     resize(); raf = requestAnimationFrame(draw);
-    addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onResize);
-    return () => { sizes.disconnect(); cancelAnimationFrame(raf); clearTimeout(timer); removeEventListener("scroll", onScroll); removeEventListener("resize", onResize); };
+    addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", resize);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); removeEventListener("scroll", onScroll); removeEventListener("resize", resize); };
   }, []);
-  return <canvas ref={ref} style={{ position: "fixed", inset: 0, width: "100%", height: "100%", zIndex: -1, pointerEvents: "none" }} />;
+  return (
+    <>
+      <canvas ref={baseRef} style={layer(-2)} />
+      <canvas ref={topRef} style={layer(-1)} />
+    </>
+  );
 }
