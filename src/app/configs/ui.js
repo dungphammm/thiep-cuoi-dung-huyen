@@ -1,6 +1,6 @@
 const WISH_API_LINK = "https://6b12f1bffcefbeb981f3a8a0.mockapi.io/Wishes"; // use mock api
 
-// Ảnh nằm trong thư mục public/images : p01.jpg ... p22.jpg
+// Ảnh nằm trong thư mục public/images : p01, p06, p09–p18, p21–p25, p30–p32 (đã bỏ bớt 12 ảnh cho thiệp gọn)
 // Muốn đổi ảnh chỉ cần chép đè file cùng tên, không phải sửa code.
 const photo = (n) => `/images/p${String(n).padStart(2, "0")}.jpg`;
 
@@ -48,7 +48,7 @@ const events = [
 ];
 
 // Mỗi hàng là một nhóm ảnh: [a, b] = cặp ảnh, [a] = ảnh đơn lớn. Số = p23.jpg, p24.jpg...
-const galleryRows = [[23, 24], [25], [26, 27], [28, 29], [30], [31, 32]];
+const galleryRows = [[23, 24], [25], [30], [31, 32]];
 
 const weddingInfo = [
   {
@@ -111,7 +111,7 @@ const profileSection = {
       // TODO: sửa tên bố mẹ cô dâu
       parents: ["Ông Nguyễn Trung Doãn", "Bà Phạm Thị CHúc"],
       avatar: "/images/bride.jpg",
-      images: [photo(2), photo(3)],
+      images: [], // chỉ giữ 1 ảnh chính cho mỗi người
     },
     {
       title: "groom",
@@ -119,7 +119,7 @@ const profileSection = {
       // TODO: sửa tên bố mẹ chú rể
       parents: ["Ông Phạm Mạnh Tính", "Bà Vũ Thị Liên"],
       avatar: "/images/groom.jpg",
-      images: [photo(4), photo(5)],
+      images: [],
     },
   ],
 };
@@ -127,7 +127,7 @@ const profileSection = {
 // invitation section
 
 const invitationSection = {
-  imgs: [photo(6), photo(7), photo(8)],
+  imgs: [photo(6)],
   activeDay: 20,
 };
 
@@ -183,7 +183,7 @@ const finalSection = {
     position: "center 50%", // dời ảnh: "center 20%" thấy phần trên, "center 80%" thấy phần dưới
     zoom: 1, // phóng to: 1 là nguyên khung, 1.3 là to hơn 30%
   },
-  images: [photo(17), photo(18), photo(19), photo(20)],
+  images: [photo(17), photo(18)],
 };
 
 // Album Page
@@ -207,38 +207,6 @@ const albumA = [
     imgs: [
       {
         id: 2,
-        img: photo(2),
-      },
-    ],
-  },
-  {
-    imgs: [
-      {
-        id: 3,
-        img: photo(3),
-      },
-    ],
-  },
-  {
-    imgs: [
-      {
-        id: 4,
-        img: photo(4),
-      },
-    ],
-  },
-  {
-    imgs: [
-      {
-        id: 5,
-        img: photo(5),
-      },
-    ],
-  },
-  {
-    imgs: [
-      {
-        id: 6,
         img: photo(6),
       },
     ],
@@ -246,8 +214,40 @@ const albumA = [
   {
     imgs: [
       {
+        id: 3,
+        img: photo(9),
+      },
+    ],
+  },
+  {
+    imgs: [
+      {
+        id: 4,
+        img: photo(10),
+      },
+    ],
+  },
+  {
+    imgs: [
+      {
+        id: 5,
+        img: photo(11),
+      },
+    ],
+  },
+  {
+    imgs: [
+      {
+        id: 6,
+        img: photo(12),
+      },
+    ],
+  },
+  {
+    imgs: [
+      {
         id: 7,
-        img: photo(7),
+        img: photo(13),
       },
     ],
   },
@@ -255,7 +255,7 @@ const albumA = [
     imgs: [
       {
         id: 8,
-        img: photo(8),
+        img: photo(14),
       },
     ],
   },
@@ -266,7 +266,7 @@ const albumB = [
     imgs: [
       {
         id: 9,
-        img: photo(9),
+        img: photo(15),
       },
     ],
   },
@@ -274,7 +274,7 @@ const albumB = [
     imgs: [
       {
         id: 10,
-        img: photo(10),
+        img: photo(16),
       },
     ],
   },
@@ -282,7 +282,7 @@ const albumB = [
     imgs: [
       {
         id: 11,
-        img: photo(11),
+        img: photo(23),
       },
     ],
   },
@@ -290,7 +290,7 @@ const albumB = [
     imgs: [
       {
         id: 12,
-        img: photo(12),
+        img: photo(24),
       },
     ],
   },
@@ -301,7 +301,7 @@ const albumC = [
     imgs: [
       {
         id: 13,
-        img: photo(13),
+        img: photo(25),
       },
     ],
   },
@@ -309,7 +309,7 @@ const albumC = [
     imgs: [
       {
         id: 14,
-        img: photo(14),
+        img: photo(30),
       },
     ],
   },
@@ -317,7 +317,7 @@ const albumC = [
     imgs: [
       {
         id: 15,
-        img: photo(15),
+        img: photo(31),
       },
     ],
   },
@@ -325,7 +325,7 @@ const albumC = [
     imgs: [
       {
         id: 16,
-        img: photo(16),
+        img: photo(32),
       },
     ],
   },

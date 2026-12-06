@@ -35,6 +35,7 @@ function Chacracter({ data = {} }) {
         >
           {data.name}
         </p>
+        {data.images && data.images.length > 0 && (
         <div
           className={cx("imgs")}
           style={{
@@ -55,6 +56,7 @@ function Chacracter({ data = {} }) {
             );
           })}
         </div>
+        )}
         {data.parents && (
           <div className={cx("parents")}>
             <small>{data.title === "bride" ? "Con gái của" : "Con trai của"}</small>

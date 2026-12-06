@@ -19,17 +19,19 @@
 
 .profiles {
   width: 100%;
-  margin-top: 48px;
+  margin-top: 28px;
 }
 
 .profile {
   display: flex;
-  margin-bottom: 24px;
+  align-items: center;
+  margin-bottom: 8px;
   text-align: start;
 
   .pro-des {
-    // padding: 24px;
-    margin-left: 8px;
+    flex: 1;
+    min-width: 0;
+    margin-left: 14px;
   }
 
   .title {
@@ -42,10 +44,15 @@
   }
 
   .large-img-box {
-    max-width: 350px;
+    max-width: 340px;
     min-height: 200px;
-    width: 100%;
-    margin-left: -32px;
+    width: 58%;
+    flex: 0 0 58%;
+    margin-left: -8px;
+    box-shadow: 0 10px 26px rgba(75, 52, 32, 0.18);
+    padding: 6px;
+    background: #fffdf8;
+    box-sizing: border-box;
   }
 
   .large-img {
@@ -79,15 +86,16 @@
 .profile:nth-child(2) {
   flex-direction: row-reverse;
   text-align: end;
-  margin-top: 100px;
+  margin-top: 28px;
 
   .large-img-box {
     margin-left: 0;
-    margin-right: -32px;
+    margin-right: -8px;
   }
 
   .pro-des {
-    margin-right: 8px;
+    margin-left: 0;
+    margin-right: 14px;
   }
 
   .imgs {

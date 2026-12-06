@@ -82,13 +82,13 @@ export default function Home() {
             </PaperText>
           </SectionFrame>
           <SectionFrame no="03" variant="open" flip mark="ALBUM" eyebrow="Gallery">
-            <Gallery title="The Album of Love" rows={galleryRows.slice(0, 3)} />
+            <Gallery title="The Album of Love" rows={galleryRows.slice(0, 2)} />
           </SectionFrame>
           <SectionFrame no="04" variant="arch" eyebrow="Save the date">
             <Invitation />
           </SectionFrame>
           <SectionFrame no="05" variant="open" mark="MEMORIES" eyebrow="Memories">
-            <Gallery rows={galleryRows.slice(3)} />
+            <Gallery rows={galleryRows.slice(2)} />
           </SectionFrame>
           <SectionFrame no="06" variant="band" tone="champagne" eyebrow="Our album">
             <Album name={name}></Album>

@@ -1,36 +1,35 @@
-# Hướng dẫn xếp ảnh vào thiệp
+# Hướng dẫn ảnh thiệp cưới
 
-Ảnh nằm ở `public/images/`. Muốn đổi ảnh chỉ cần chép đè file cùng tên, không phải sửa code.
-Chạy `python tools/make_photos.py chon public/images` để tự cắt đúng tỷ lệ + nén nhẹ (cần Pillow).
+## 1. Cập nhật
+1. Chép toàn bộ thư mục `src/app` trong gói này đè vào `src/app` của dự án.
+2. Mở `public/images` của dự án, XÓA các file cũ rồi chép 26 file trong `public/images` của gói này vào. Giữ lại `qr-bride.jpg`, `qr-groom.jpg`, `door-notext.jpg`, `door-desktop-notext.jpg` và các file .png của bạn.
+   Các ảnh không còn dùng (xóa được): p02, p03, p04, p05, p07, p08, p19, p20, p26, p27, p28, p29.
+3. Chạy lại `npm run dev`, nhấn Ctrl+Shift+R.
 
-| Tên file | Vị trí trong thiệp | Kiểu ảnh nên chọn |
-|---|---|---|
-| cover-phone.jpg | Bìa thiệp, điện thoại | Dọc 2:3, chủ thể ở nửa trên, có chừa chỗ trống cho thẻ "Trân trọng kính mời" |
-| cover-desktop.jpg | Bìa thiệp, máy tính | Ngang 16:9, hai người ở giữa/lệch một bên |
-| p01 | Ảnh chủ đạo (bìa, album) | Đẹp nhất bộ ảnh, dọc 3:4 |
-| bride.jpg, groom.jpg | Mục Cô dâu / Chú rể (ảnh lớn) | Chân dung dọc 4:5, mỗi người một ảnh |
-| p02–p05 | Ảnh nhỏ của cô dâu (p02,p03) và chú rể (p04,p05) | Chân dung / nửa người, dọc |
-| p06, p07, p08 | Ba ảnh ở mục "Invitation" (p06 ở giữa) | Dọc, p06 là ảnh đôi đẹp nhất |
-| p09–p14 | Album trượt "Share the Love" | Đa dạng: toàn thân, cận mặt, chi tiết |
-| p15 | Sổ lưu bút | Ảnh nhẹ nhàng, ít chi tiết |
-| p16 | Mục mừng cưới | Ảnh đôi lãng mạn |
-| p17–p20 | Dải 4 ảnh vuông ở "Thank you" | Cận cảnh: tay, nhẫn, nụ cười, ánh mắt |
-| p21, p22 | Trang album riêng | Dọc |
-| p23, p24 · p26, p27 · p28, p29 · p31, p32 | Gallery, xếp theo cặp | Dọc 3:4; mỗi cặp nên có màu sắc/phong cách gần nhau |
-| p25, p30 | Gallery, ảnh đơn lớn | Ngang 4:3, ảnh toàn cảnh |
-| thanks.jpg | Ảnh lớn cuối thiệp | Ngang 16:10, xúc động nhất |
-| share.jpg | Ảnh hiện khi gửi link qua Zalo/Facebook | Ngang 1200x630 |
+## 2. Nén ảnh mỗi khi bạn thay ảnh mới (quan trọng)
+Chép ảnh mới vào `public/images`, rồi chạy ở thư mục gốc dự án:
 
-Quy tắc: không dùng hai ảnh gần giống nhau, xen kẽ ảnh toàn cảnh – cận cảnh, giữ tông màu thống nhất.
+    node tools/optimize-images.js
 
----
-## Ảnh đã được chọn sẵn (thư mục public/images)
-Gồm 38 ảnh, đặt đúng tên ô, đã cắt tỷ lệ và nén (tổng khoảng 6,6MB). Chép cả thư mục vào `public/images` của dự án là xong.
-Đã loại các trang album có chữ in sẵn (Focal point, Haute Couture...) và ảnh đeo kính râm.
-Thứ tự kể chuyện: vườn trắng (bìa, giới thiệu) → phim trường xám → áo dài đỏ truyền thống → ánh vàng ấm (kết thiệp).
-Chưa có trong bộ này: qr-bride.jpg và qr-groom.jpg (mã QR ngân hàng của bạn).
+Script tự thu nhỏ đúng kích thước cần hiển thị, nén chất lượng 74, bỏ qua ảnh đã nhẹ và mã QR.
+Nếu báo thiếu sharp: `npm install --save-dev sharp`.
+Để tự nén mỗi lần đưa lên web, thêm vào `package.json`, mục "scripts":
 
-## Cập nhật tối ưu tốc độ
-- Ảnh vẫn là .jpg, cùng tên file như trước, nhưng đã nén lại: tổng khoảng 3,5MB (trước là 6,6MB), mỗi ảnh tối đa 360KB.
-- Chỉ cần chép đè 38 file trong public/images là xong. Không xóa file nào, không cần đổi đuôi ảnh.
-- Giữ nguyên qr-bride.jpg, qr-groom.jpg và các ảnh cửa door-*.jpg của bạn.
+    "optimize-images": "node tools/optimize-images.js",
+    "prebuild": "node tools/optimize-images.js"
+
+## 3. Bảng ảnh còn lại (20 ảnh nội dung)
+| File | Vị trí |
+|---|---|
+| cover-phone, cover-desktop | Bìa thiệp (điện thoại / máy tính) |
+| share | Ảnh hiện khi gửi link qua Zalo, Facebook |
+| bride, groom | Mục Cô dâu / Chú rể (mỗi người 1 ảnh chính) |
+| p06 | Mục Invitation (1 ảnh lớn có khung) |
+| p23, p24, p25 | Gallery "The Album of Love" |
+| p30, p31, p32 | Gallery "Memories" |
+| p01, p09–p14 | Album trượt + nền tạp chí khi cuộn |
+| p15 | Sổ lưu bút |
+| p16 | Mục mừng cưới |
+| p17, p18 | Dải 2 ảnh cận cảnh ở "Thank you" |
+| thanks | Ảnh lớn cuối thiệp |
+| p21, p22 | Đầu và cuối trang "Xem hết album" |
