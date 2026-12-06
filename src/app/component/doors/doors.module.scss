@@ -1,242 +1,408 @@
-// Hộp thư LOVE POST. --W = bề rộng hộp thư, mọi kích thước khác tính theo --W nên co giãn đúng ở mọi màn hình.
-// --p = tiến độ kéo thư (0 → 1), do doors.js cập nhật.
+// Mọi vị trí tính theo "điểm ảnh của ảnh nền": --u = 1 điểm ảnh sau khi co giãn
+// nên lá thư và tên khách luôn nằm đúng chỗ trên mọi màn hình.
+// --p = tiến độ kéo thư (0 → 1)
+
 .root {
   position: fixed;
   inset: 0;
   z-index: 50;
   overflow: hidden;
-  --W: min(70vw, 400px, 42vh);
+  background: #cfc6b4;
   --p: 0;
+  --vh: 100vh;
 }
-@supports (height: 1svh) {
-  .root {
-    --W: min(70vw, 400px, 42svh);
-  }
+@supports (height: 1dvh) {
+  .root { --vh: 100dvh; }
 }
-.s-card {
-  pointer-events: none;
-}
+.s-card { pointer-events: none; }
 
 .scene {
   position: absolute;
   inset: 0;
-  background: #8aa06b;
+  overflow: hidden;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
-  transition: transform 1.25s cubic-bezier(0.7, 0, 0.2, 1) 0.6s;
-  will-change: transform;
+  cursor: grab;
 }
+// Mở thư: thư ra hết rồi cảnh phóng nhẹ và tan dần vào thiệp
 .s-card .scene {
-  transform: translateY(-101%);
+  animation: leave 1.25s cubic-bezier(0.6, 0, 0.3, 1) 0.95s forwards;
 }
 
-.garden {
+// ===== ĐIỆN THOẠI (ảnh 768 x 1376) =====
+.stage {
+  --W: max(100vw, calc(var(--vh) * 768 / 1376));
+  --H: calc(var(--W) * 1376 / 768);
+  --u: calc(var(--W) / 768);
+  --lx: 268; --ly: 537; --lw: 423;
+  --tx: 475; --ty: 424; --tf: 27; --iy: 823; --if: 34; --hf: 31;
+  --gx: 470; --gy: 930; --gw: 440; --gf: 80;
+  --hx: 470; --hy: 1043;
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-// Cánh cổng xanh + tay nắm đồng ở bên trái
-.gate {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: max(0px, calc(max(21vw, 50vw - 260px) - 74px));
-  width: 22px;
-  background: linear-gradient(90deg, #3a4a2d, #52653d 60%, #46583a);
-  box-shadow: 3px 0 10px rgba(30, 40, 20, 0.35);
-}
-.plate {
-  position: absolute;
-  top: 60%;
-  left: 2px;
-  width: 20px;
-  height: 84px;
-  background: linear-gradient(90deg, #8c7a3c, #c4ad63 50%, #7a6a30);
-  border-radius: 2px;
-}
-.knob {
-  position: absolute;
-  top: calc(60% + 30px);
-  left: 8px;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #e6d492, #a58e4a 55%, #5f4f22);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
-}
-
-// Mảng tường trát vữa màu be
-.panel {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: max(21vw, calc(50vw - 260px));
-  width: min(79vw, 520px);
-  background-color: #d6c8b6;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, #ddd0c0, #d3c4b1);
-  box-shadow: -10px 0 26px rgba(40, 50, 30, 0.25), 10px 0 26px rgba(40, 50, 30, 0.18);
-}
-
-.stack {
-  position: absolute;
-  top: 22%;
-  left: 50%;
   width: var(--W);
-  margin-left: calc(var(--W) / -2);
-  transform: translateY(calc(var(--W) * -0.16 * var(--p)));
-  transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  height: var(--H);
+  // Giữ hộp thư ở giữa màn hình, không để lộ mép ảnh
+  left: clamp(100vw - var(--W), 50vw - var(--u) * 476, 0px);
+  top: clamp(var(--vh) - var(--H), var(--vh) * 0.5 - var(--u) * 700, 0px);
 }
-.dragging .stack,
-.dragging .letter {
-  transition: none;
+// ===== MÁY TÍNH / MÀN NGANG (ảnh 1376 x 768) =====
+@media (min-aspect-ratio: 1/1) {
+  .stage {
+    --W: max(100vw, calc(var(--vh) * 1376 / 768));
+    --H: calc(var(--W) * 768 / 1376);
+    --u: calc(var(--W) / 1376);
+    --lx: 617; --ly: 299; --lw: 240;
+    --tx: 740; --ty: 236; --tf: 16; --iy: 460; --if: 20; --hf: 17;
+    --gx: 736; --gy: 520; --gw: 330; --gf: 46;
+    --hx: 737; --hy: 584;
+    left: clamp(100vw - var(--W), 50vw - var(--u) * 737, 0px);
+    top: clamp(var(--vh) - var(--H), var(--vh) * 0.5 - var(--u) * 400, 0px);
+  }
 }
 
-.box {
+.bg {
   display: block;
   width: 100%;
-  height: auto;
-  position: relative;
-  z-index: 1;
+  height: 100%;
+  pointer-events: none;
 }
 
-// Vùng cắt: lá thư chỉ hiện từ mép dưới nắp hộp trở xuống
+// ===== Chữ trên tường và hộp thư (chữ thật nên luôn nét) =====
+.boxTitle,
+.intro {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.boxTitle {
+  left: calc(var(--u) * var(--tx));
+  top: calc(var(--u) * var(--ty));
+  padding-left: 0.42em;
+  font-family: "Cormorant Garamond", "Playfair Display", serif;
+  font-weight: 600;
+  font-size: calc(var(--u) * var(--tf));
+  letter-spacing: 0.42em;
+  color: #ead9ab;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.intro {
+  left: calc(var(--u) * var(--gx));
+  top: calc(var(--u) * var(--iy));
+  font-family: "Cormorant Garamond", "Playfair Display", serif;
+  font-weight: 600;
+  font-size: calc(var(--u) * var(--if));
+  color: #3b3327;
+  opacity: calc(1 - var(--p) * 2);
+}
+
+// ===== LÁ THƯ =====  (1em = 1/20 bề rộng thư, cả thiết kế co giãn theo)
 .clip {
   position: absolute;
-  z-index: 2;
-  top: calc(var(--W) * 0.4);
-  left: calc(var(--W) * 0.1125);
-  width: calc(var(--W) * 0.775);
-  height: 150vh;
+  left: calc(var(--u) * (var(--lx) - 40));
+  top: calc(var(--u) * var(--ly));
+  width: calc(var(--u) * (var(--lw) + 80));
+  height: calc(var(--u) * (var(--lw) * 1.56 + 60));
   overflow: hidden;
-}
-.clip::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: calc(var(--W) * 0.05);
-  background: linear-gradient(rgba(25, 32, 18, 0.55), transparent);
-  pointer-events: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: calc(var(--u) * 40);
+    right: calc(var(--u) * 40);
+    top: 0;
+    height: calc(var(--u) * 16);
+    background: linear-gradient(rgba(25, 30, 15, 0.45), transparent);
+    opacity: calc(1 - var(--p));
+    pointer-events: none;
+  }
 }
 .letter {
   position: absolute;
   top: 0;
-  left: 0;
-  width: 100%;
-  height: calc(var(--W) * 1.45);
-  cursor: grab;
-  transform: translateY(calc(var(--W) * (-1.22 + 1.13 * var(--p))));
-  transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
-  outline: none;
+  left: calc(var(--u) * 40);
+  width: calc(var(--u) * var(--lw));
+  height: calc(var(--u) * var(--lw) * 1.56);
+  font-size: calc(var(--u) * var(--lw) / 20);
+  // lúc chờ chỉ ló ra 9.4em dưới cùng (tên cô dâu chú rể)
+  transform: translateY(calc((9.4em - 31.2em) * (1 - var(--p))));
+  transition: transform 0.75s cubic-bezier(0.22, 0.75, 0.3, 1);
 }
-.inner {
-  box-sizing: border-box;
+.dragging .letter { transition: none; }
+
+.paper {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: calc(var(--W) * 0.03) calc(var(--W) * 0.034) calc(var(--W) * 0.03);
-  background: #fbebe3;
-  box-shadow: 0 8px 18px rgba(30, 25, 15, 0.28);
-  color: #2b1d16;
-  animation: nudge 3.2s ease-in-out infinite;
-}
-.dragging .inner,
-.s-card .inner {
-  animation: none;
-}
-.mast {
-  font-family: "Bodoni Moda", "Playfair Display", "Times New Roman", serif;
-  font-weight: 500;
-  font-size: calc(var(--W) * 0.239);
-  line-height: 0.8;
-  letter-spacing: -0.02em;
+  padding: 1.5em 1.7em 0;
   text-align: center;
+  color: #4a2c24;
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(255, 255, 255, 0.75), transparent 60%),
+    linear-gradient(165deg, #fffaf1, #f6e9da 55%, #fbf2e6);
+  box-shadow: 0 0.3em 0.9em rgba(45, 35, 20, 0.38), 0 0.06em 0.15em rgba(45, 35, 20, 0.3);
+  animation: nudge 3.4s ease-in-out infinite;
+
+  // viền vàng đôi
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+  }
+  &::before { inset: 0.55em; border: 1.5px solid #b9934c; }
+  &::after { inset: 0.85em; border: 1px solid rgba(185, 147, 76, 0.5); }
 }
-.rule {
-  display: flex;
-  justify-content: space-between;
-  margin: calc(var(--W) * 0.018) 0 calc(var(--W) * 0.022);
-  padding-top: calc(var(--W) * 0.008);
-  border-top: 1px solid #2b1d16;
-  font-family: "Playfair Display", serif;
-  font-size: max(5px, calc(var(--W) * 0.024));
-  letter-spacing: 0.22em;
+.dragging .paper,
+.s-card .paper { animation: none; }
+
+.kicker {
+  margin: 0;
+  padding-left: 0.4em;
+  font-family: "Cormorant Garamond", "Playfair Display", serif;
+  font-weight: 600;
+  font-size: 1.15em;
+  letter-spacing: 0.4em;
   text-transform: uppercase;
+  color: #8c6a2f;
+}
+.flourish {
+  display: block;
+  width: 11em;
+  height: 1.1em;
+  margin: 0.3em auto 0.7em;
+  fill: none;
+  stroke: #b9934c;
+  stroke-width: 1;
+  .heart { fill: #8d2f3c; stroke: none; }
 }
 .pic {
-  display: block;
-  width: 100%;
   flex: 1;
   min-height: 0;
-  object-fit: cover;
-  object-position: center 30%;
-  pointer-events: none;
+  margin: 0 0.9em;
+  padding: 0.28em;
+  border: 1px solid #b9934c;
+  border-radius: 10em 10em 0.3em 0.3em;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 55%;
+    border-radius: 10em 10em 0.2em 0.2em;
+    pointer-events: none;
+  }
 }
-.names {
+.date {
   display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7em;
+  margin: 0.6em 0 1em;
+
+  span {
+    flex: 1;
+    padding: 0.2em 0;
+    border-top: 1px solid #c8a766;
+    border-bottom: 1px solid #c8a766;
+    font-family: "Cormorant Garamond", "Playfair Display", serif;
+    font-weight: 600;
+    font-size: 0.9em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  strong {
+    font-family: "Bodoni Moda", "Playfair Display", serif;
+    font-weight: 500;
+    font-size: 2.5em;
+    line-height: 1;
+    color: #8d2f3c;
+  }
+}
+
+// Tên cô dâu chú rể viết tay
+.couple {
+  position: relative;
+  display: flex;
+  flex: none;
   flex-direction: column;
-  margin-top: calc(var(--W) * 0.03);
-  font-family: "Playfair Display", serif;
-  font-style: italic;
-  font-size: calc(var(--W) * 0.088);
-  line-height: 1.1;
+  justify-content: flex-end;
+  height: 9.4em;
+  padding-bottom: 1.15em;
+  font-family: "Great Vibes", StyleScript, cursive;
+  line-height: 1.15;
+  white-space: nowrap;
+  color: #6d2230;
 }
-.names b {
-  font-weight: 400;
-  color: #a8845a;
+.groom {
+  align-self: flex-start;
+  padding-left: 0.15em;
+  font-size: 3.15em;
 }
+.bride {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6em;
 
-// Chữ hướng dẫn phía dưới hộp thư
-.copy {
+  b {
+    font-weight: 400;
+    font-size: 2.7em;
+    color: #b08a3e;
+  }
+  em {
+    font-style: normal;
+    font-size: 3.15em;
+    padding-right: 0.1em;
+  }
+}
+// Con dấu sáp đỏ
+.seal {
   position: absolute;
-  z-index: 5;
-  top: calc(var(--W) * 0.633 + var(--W) * 0.18);
-  left: -10%;
-  width: 120%;
-  text-align: center;
-  pointer-events: none;
-  opacity: calc(1 - var(--p) * 1.4);
-  p {
-    margin: 0;
-  }
-}
-.l1 {
+  top: 1.7em;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5em;
+  height: 3.5em;
+  border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%;
+  background: radial-gradient(circle at 34% 30%, #b8505a, #86222f 52%, #5c121d);
+  box-shadow: 0 0.18em 0.4em rgba(60, 10, 15, 0.45), inset 0 0 0 0.28em rgba(255, 190, 170, 0.14);
   font-family: "Cormorant Garamond", "Playfair Display", serif;
-  font-size: calc(var(--W) * 0.07);
-  color: #3a3328;
-}
-.l2 {
-  margin-top: calc(var(--W) * 0.03);
-  font-family: "Playfair Display", serif;
-  font-style: italic;
-  font-size: calc(var(--W) * 0.165);
-  line-height: 1.1;
-  color: #2b261d;
-  padding: 0 6%;
-  overflow-wrap: anywhere;
-}
-.hint {
-  display: inline-block;
-  margin-top: calc(var(--W) * 0.2) !important;
-  padding-bottom: 2px;
-  border-bottom: 1px solid rgba(43, 38, 29, 0.35);
-  font-family: "Cormorant Garamond", "Playfair Display", serif;
-  font-size: calc(var(--W) * 0.064);
-  color: #3a3328;
-  pointer-events: auto;
-  cursor: pointer;
+  font-weight: 600;
+  font-size: 1em;
+  line-height: 1;
+  color: #f4dca8;
+  transform: rotate(-9deg);
+
+  small { margin: 0 0.12em; font-size: 0.55em; }
 }
 
-@keyframes nudge {
-  0%, 70%, 100% {
-    transform: translateY(0);
+// Tên khách mời, ngay dưới dòng "Một lá thư dành riêng cho"
+.guest {
+  position: absolute;
+  left: calc(var(--u) * (var(--gx) - var(--gw) / 2));
+  top: calc(var(--u) * var(--gy));
+  width: calc(var(--u) * var(--gw));
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: calc(var(--u) * var(--gf) * var(--fit));
+  line-height: 1.2;
+  color: #5b2b2b;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  opacity: calc(1 - var(--p) * 2);
+  pointer-events: none;
+
+  span {
+    display: block;
+    animation: write 1.8s cubic-bezier(0.35, 0.5, 0.3, 1) 0.5s both;
   }
-  82% {
-    transform: translateY(calc(var(--W) * 0.035));
+  i {
+    display: block;
+    width: 46%;
+    height: 1px;
+    margin: calc(var(--u) * 6) auto 0;
+    background: linear-gradient(90deg, transparent, #a8845a, transparent);
+    animation: grow 1.2s ease 1.7s both;
   }
 }
+
+// Dòng "Kéo để nhận thư" kèm 2 mũi tên gợi ý
+.hint {
+  position: absolute;
+  left: calc(var(--u) * var(--hx));
+  top: calc(var(--u) * var(--hy));
+  transform: translate(-50%, -50%);
+  padding: 0.3em 0.4em;
+  border: 0;
+  background: transparent;
+  font-family: "Cormorant Garamond", "Playfair Display", serif;
+  font-weight: 600;
+  font-size: calc(var(--u) * var(--hf));
+  white-space: nowrap;
+  color: #3b3327;
+  cursor: pointer;
+  opacity: calc(1 - var(--p) * 2);
+
+  span {
+    display: block;
+    padding-bottom: 0.1em;
+    border-bottom: 1px solid rgba(59, 51, 39, 0.45);
+  }
+
+  i {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 0.45em;
+    height: 0.45em;
+    margin-left: -0.22em;
+    border-right: 1.5px solid #6d6250;
+    border-bottom: 1.5px solid #6d6250;
+    opacity: 0;
+    animation: arrow 1.8s ease-in-out infinite;
+  }
+  i + i { animation-delay: 0.3s; }
+}
+
+// Nắng xiên lướt nhẹ qua tường
+.light {
+  position: absolute;
+  inset: -20% -60%;
+  background: linear-gradient(112deg, transparent 38%, rgba(255, 236, 190, 0.2) 47%, transparent 52%, rgba(255, 236, 190, 0.13) 58%, transparent 66%);
+  pointer-events: none;
+  animation: sun 9s ease-in-out infinite alternate;
+}
+.leaves {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  i {
+    position: absolute;
+    top: -40px;
+    width: 24px;
+    height: 15px;
+    border-radius: 100% 0 100% 0;
+    background: linear-gradient(135deg, #8ea664, #4f6a34);
+    opacity: 0.85;
+    animation: fall linear infinite;
+  }
+}
+
+@keyframes leave { to { opacity: 0; transform: scale(1.16); } }
+@keyframes nudge {
+  0%, 68%, 100% { transform: translateY(0); }
+  80% { transform: translateY(0.6em); }
+}
+@keyframes write {
+  from { clip-path: inset(-20% 100% -30% 0); }
+  to { clip-path: inset(-20% -5% -30% 0); }
+}
+@keyframes grow { from { transform: scaleX(0); } }
+@keyframes arrow {
+  0% { opacity: 0; transform: translateY(-4px) rotate(45deg); }
+  50% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(14px) rotate(45deg); }
+}
+@keyframes sun { from { transform: translateX(-9%); } to { transform: translateX(9%); } }
+@keyframes fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0); }
+  50% { transform: translate3d(50px, 55vh, 0) rotate(200deg); }
+  100% { transform: translate3d(-10px, 110vh, 0) rotate(390deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper, .light, .guest span, .guest i, .hint i { animation: none; }
+  .leaves { display: none; }
+}
+  
