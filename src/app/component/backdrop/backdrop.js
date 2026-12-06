@@ -20,8 +20,8 @@ export const BACKDROP = {
 };
 
 export const PHOTOS = [
-  "/images/p09.jpg", "/images/p10.jpg", "/images/p11.jpg", "/images/p12.jpg",
-  "/images/p13.jpg", "/images/p14.jpg", "/images/p15.jpg",
+  "/images/p09.webp", "/images/p10.webp", "/images/p11.webp", "/images/p12.webp",
+  "/images/p13.webp", "/images/p14.webp", "/images/p15.webp",
 ];
 
 export const SPRITES = [

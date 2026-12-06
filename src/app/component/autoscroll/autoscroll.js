@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 // =====================================================================
 const AUTO_START = true; // true: tự cuộn sau khi mở thiệp
 const START_DELAY = 2200; // chờ (mili giây) sau khi mở thiệp
-const SPEED = 60; // pixel mỗi giây
+const SPEED = 95; // pixel mỗi giây (trước là 60)
 
 export default function AutoScroll({ active }) {
   const [playing, setPlaying] = useState(false);

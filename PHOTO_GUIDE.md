@@ -29,3 +29,8 @@ Gồm 38 ảnh, đặt đúng tên ô, đã cắt tỷ lệ và nén (tổng kho
 Đã loại các trang album có chữ in sẵn (Focal point, Haute Couture...) và ảnh đeo kính râm.
 Thứ tự kể chuyện: vườn trắng (bìa, giới thiệu) → phim trường xám → áo dài đỏ truyền thống → ánh vàng ấm (kết thiệp).
 Chưa có trong bộ này: qr-bride.jpg và qr-groom.jpg (mã QR ngân hàng của bạn).
+
+## Cập nhật tối ưu tốc độ
+- Toàn bộ ảnh đã chuyển sang định dạng WebP (đuôi .webp), tổng chỉ khoảng 2,2MB (trước là 6,6MB), mỗi ảnh tối đa 280KB.
+- Sau khi chép thư mục mới vào public/images, hãy xóa các file p01.jpg ... p32.jpg, bride.jpg, groom.jpg, cover-phone.jpg, cover-desktop.jpg, thanks.jpg cũ. Chỉ giữ lại share.jpg, qr-bride.jpg, qr-groom.jpg và các ảnh cửa (door-*.jpg).
+- Muốn đổi ảnh sau này: chép ảnh .webp đè lên file cùng tên.
