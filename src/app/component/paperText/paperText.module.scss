@@ -11,10 +11,10 @@
 .text {
   display: block;
   box-sizing: border-box;
-  font-size: 3.4rem;
-  padding: 56px 56px 108px;
+  font-size: 3rem;
+  padding: 40px 48px 84px;
   text-align: center;
-  min-height: 300px;
+  min-height: 220px;
   font-family: Brush;
   word-spacing: 2px;
   color: #3b2a20;
@@ -24,20 +24,20 @@
 
 .heart {
   position: absolute;
-  right: 28px;
-  bottom: 26px;
-  width: 78px;
+  right: 24px;
+  bottom: 20px;
+  width: 64px;
   height: auto;
   pointer-events: none;
 }
 
 @media (max-width: 768px) {
   .text {
-    padding: 44px 40px 94px;
-    font-size: 3rem;
+    padding: 34px 32px 76px;
+    font-size: 2.6rem;
   }
   .heart {
-    width: 66px;
+    width: 54px;
     right: 22px;
     bottom: 22px;
   }
@@ -45,11 +45,11 @@
 
 @media (max-width: 480px) {
   .text {
-    padding: 38px 28px 84px;
-    font-size: 2.3rem;
+    padding: 30px 24px 70px;
+    font-size: 2.15rem;
   }
   .heart {
-    width: 56px;
+    width: 46px;
     right: 18px;
     bottom: 18px;
   }

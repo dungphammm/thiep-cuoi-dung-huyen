@@ -96,13 +96,6 @@ a {
    Áp dụng cho album, gallery và ảnh trong thiệp
 ===================================================== */
 
-/* Gỡ bộ lọc đen trắng trên toàn trang */
-body,
-body * {
-  filter: none !important;
-  -webkit-filter: none !important;
-}
-
 /* Ảnh trong gallery */
 img,
 figure img {

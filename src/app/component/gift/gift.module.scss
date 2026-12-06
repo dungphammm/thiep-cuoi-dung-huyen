@@ -157,6 +157,14 @@
       letter-spacing: 2px;
     }
 
+    // Font Brice không có chữ tiếng Việt có dấu -> tên ngân hàng dùng font Text
+    .bank-name {
+      font-family: Text, "Cormorant Garamond", serif;
+      font-size: 1.9rem;
+      line-height: 1.35;
+      letter-spacing: 1px;
+    }
+
     .bank-number {
       color: var(--primary);
       animation: fontWeight 1s infinite ease-in-out;
